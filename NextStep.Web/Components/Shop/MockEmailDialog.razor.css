@@ -1,0 +1,26 @@
+.mock-email-header {
+    background: #1A2030;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px 8px 0 0;
+}
+
+.mock-email-header-field {
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+    opacity: 0.8;
+}
+
+.mock-email-header-subject {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.mock-email-iframe {
+    width: 100%;
+    min-height: 480px;
+    border: 1px solid #E0E3EB;
+    border-radius: 8px;
+    background: #fff;
+}

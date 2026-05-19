@@ -1,0 +1,92 @@
+.article-cover-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    display: block;
+    background: #F4F6FA;
+}
+
+.article-cover-caption {
+    font-style: italic;
+    color: #555870;
+    font-size: 0.9rem;
+    margin: 8px 0 24px;
+}
+
+.article-lead {
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #1A2030;
+    margin: 0 0 24px;
+}
+
+.article-content {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #1A2030;
+}
+
+.article-content ::deep h1,
+.article-content ::deep h2,
+.article-content ::deep h3 {
+    color: #1A2030;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.article-content ::deep h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-bottom: 3px solid #8CC800;
+    padding-bottom: 6px;
+}
+
+.article-content ::deep h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 1.75rem;
+}
+
+.article-content ::deep p {
+    margin-bottom: 1rem;
+}
+
+.article-content ::deep img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+}
+
+.article-content ::deep a {
+    color: #8CC800;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.article-content ::deep blockquote {
+    border-left: 4px solid #8CC800;
+    margin-left: 0;
+    padding-left: 1rem;
+    color: #555870;
+}
+
+.article-content ::deep pre {
+    background: #f4f6fa;
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.article-related {
+    margin-top: 4rem;
+}
+
+@media (max-width: 600px) {
+    .article-related {
+        margin-top: 2.5rem;
+    }
+}

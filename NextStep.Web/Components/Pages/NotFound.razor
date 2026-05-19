@@ -1,0 +1,22 @@
+@page "/not-found"
+@layout NextStep.Shared.UI.Components.Layout.MainLayout
+
+<PageTitle>404 — Nie znaleziono strony</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="py-16 text-center">
+    <MudText Typo="Typo.h1" Color="Color.Primary" Class="mb-0" Style="font-size: 8rem; line-height: 1;">
+        <strong>404</strong>
+    </MudText>
+    <MudText Typo="Typo.h5" Class="mb-4">Nie znaleziono strony</MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-8">
+        Strona, której szukasz, nie istnieje lub została przeniesiona.
+        Sprawdź adres URL lub wróć na stronę główną.
+    </MudText>
+    <MudButton Href="/"
+               Variant="Variant.Filled"
+               Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Home"
+               Size="Size.Large">
+        Wróć na stronę główną
+    </MudButton>
+</MudContainer>

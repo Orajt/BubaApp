@@ -1,0 +1,34 @@
+.kt-hero {
+    background: #1A2030;
+    padding: 80px 24px;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .kt-hero {
+        padding: 48px 16px;
+    }
+}
+
+.kt-stat-tile {
+    border-top: 3px solid #8CC800;
+    border-radius: 8px;
+    padding: 28px 16px;
+    text-align: center;
+    background: white;
+    box-shadow: 0 2px 8px rgba(26,32,48,.06);
+    height: 100%;
+}
+
+.kt-cta {
+    background: #1A2030;
+    background-image: linear-gradient(120deg, #1A2030 0%, #243049 100%);
+    padding: 80px 24px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .kt-cta {
+        padding: 48px 16px;
+    }
+}

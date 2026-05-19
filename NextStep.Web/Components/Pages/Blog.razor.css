@@ -1,0 +1,73 @@
+.ds-blog-page-hero {
+    background: #1A2030;
+    background-image: linear-gradient(120deg, #1A2030 0%, #243049 100%);
+    padding: 80px 0;
+    color: white;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+}
+
+.ds-blog-hero-icon {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(140,200,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(140,200,0,0.3);
+}
+
+.ds-archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ds-archive-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px 24px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .2s ease, box-shadow .2s ease, border-left-color .2s ease;
+    border-left: 3px solid transparent;
+}
+
+.ds-archive-item:hover {
+    border-left-color: #8CC800;
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(26,32,48,.06);
+}
+
+.ds-archive-date {
+    color: #8CC800;
+    font-weight: 800;
+    font-size: .75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    min-width: 120px;
+}
+
+.ds-archive-title {
+    flex: 1;
+    color: #1A2030;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+    .ds-archive-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .ds-archive-date {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,347 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - link "nextstepmd@gmail.com" [ref=e6] [cursor=pointer]:
+        - /url: mailto:nextstepmd@gmail.com
+        - img [ref=e7]
+        - text: nextstepmd@gmail.com
+      - link "726 104 787" [ref=e10] [cursor=pointer]:
+        - /url: tel:+48726104787
+        - img [ref=e11]
+        - text: 726 104 787
+    - generic [ref=e14]:
+      - generic [ref=e15]: "Pn–Pt: 9:00–17:00"
+      - generic [ref=e16]:
+        - link [ref=e17] [cursor=pointer]:
+          - /url: "#"
+          - img [ref=e19]
+        - link [ref=e21] [cursor=pointer]:
+          - /url: "#"
+          - img [ref=e23]
+        - link [ref=e25] [cursor=pointer]:
+          - /url: "#"
+          - img [ref=e27]
+  - banner [ref=e29]:
+    - toolbar [ref=e30]:
+      - link "NEXTSTEP" [ref=e31] [cursor=pointer]:
+        - /url: /
+        - img [ref=e33]
+        - heading "NEXTSTEP" [level=6] [ref=e39]
+      - generic [ref=e40]:
+        - button "Szukaj" [ref=e41] [cursor=pointer]:
+          - img [ref=e43]
+        - link "Koszyk" [ref=e47] [cursor=pointer]:
+          - /url: /koszyk
+          - img [ref=e49]
+        - link "Panel admina" [ref=e52] [cursor=pointer]:
+          - /url: /admin
+          - img [ref=e54]
+        - link "Moje konto" [ref=e61] [cursor=pointer]:
+          - /url: /Account/Manage
+          - img [ref=e63]
+        - button "Wyloguj" [ref=e67] [cursor=pointer]:
+          - img [ref=e69]
+  - complementary [ref=e72]:
+    - generic [ref=e73]:
+      - heading "NEXTSTEP" [level=6] [ref=e75]
+      - navigation [ref=e76]:
+        - link "Strona główna" [ref=e78] [cursor=pointer]:
+          - /url: /
+          - img [ref=e79]
+          - generic [ref=e82]: Strona główna
+        - link "Konspekty" [ref=e84] [cursor=pointer]:
+          - /url: /oferta
+          - img [ref=e85]
+          - generic [ref=e95]: Konspekty
+        - link "Usługi" [ref=e97] [cursor=pointer]:
+          - /url: /uslugi
+          - img [ref=e98]
+          - generic [ref=e106]: Usługi
+        - link "Blog" [ref=e108] [cursor=pointer]:
+          - /url: /blog
+          - img [ref=e109]
+          - generic [ref=e112]: Blog
+        - link "O nas" [ref=e114] [cursor=pointer]:
+          - /url: /o-nas
+          - img [ref=e115]
+          - generic [ref=e118]: O nas
+        - link "Kontakt" [ref=e120] [cursor=pointer]:
+          - /url: /kontakt
+          - img [ref=e121]
+          - generic [ref=e125]: Kontakt
+        - separator [ref=e126]
+        - link "Panel admina" [ref=e128] [cursor=pointer]:
+          - /url: /admin
+          - img [ref=e129]
+          - generic [ref=e136]: Panel admina
+        - link "Moje konto" [ref=e138] [cursor=pointer]:
+          - /url: /Account/Manage
+          - img [ref=e139]
+          - generic [ref=e142]: Moje konto
+        - button "Wyloguj" [ref=e144] [cursor=pointer]:
+          - generic [ref=e145]:
+            - img [ref=e147]
+            - text: Wyloguj
+  - generic [ref=e150]:
+    - generic [ref=e153]:
+      - text: TRENUJ Z GŁOWĄ
+      - heading "KONSPEKTY, WIEDZA I USŁUGI DLA TRENERÓW I PASJONATÓW PIŁKI NOŻNEJ" [active] [level=1] [ref=e154]:
+        - text: KONSPEKTY, WIEDZA
+        - text: I USŁUGI DLA TRENERÓW
+        - text: I PASJONATÓW PIŁKI NOŻNEJ
+      - heading "Gotowe komplety ćwiczeń, testy motoryczne, organizacja meczów i pokazy na żywo. Wszystko, czego potrzebujesz, aby rozwijać siebie i swoich zawodników." [level=5] [ref=e155]
+      - generic [ref=e156]:
+        - link "ZNAJDŹ KONSPEKTY" [ref=e157] [cursor=pointer]:
+          - /url: /oferta
+          - generic [ref=e158]:
+            - text: ZNAJDŹ KONSPEKTY
+            - img [ref=e160]
+        - link "NASZE USŁUGI" [ref=e163] [cursor=pointer]:
+          - /url: /uslugi
+          - generic [ref=e164]: NASZE USŁUGI
+        - link "Panel administracyjny" [ref=e165] [cursor=pointer]:
+          - /url: /admin
+          - generic [ref=e166]:
+            - img [ref=e168]
+            - text: Panel administracyjny
+    - generic [ref=e173]:
+      - link "KONSPEKTY TRENINGOWE Gotowe scenariusze treningów" [ref=e175] [cursor=pointer]:
+        - /url: /konspekty-treningowe
+        - generic [ref=e176]:
+          - img [ref=e177]
+          - heading "KONSPEKTY TRENINGOWE" [level=6] [ref=e187]
+          - paragraph [ref=e188]: Gotowe scenariusze treningów
+      - link "TESTY MOTORYCZNE Pomiar formy zawodników" [ref=e190] [cursor=pointer]:
+        - /url: /testy-motoryczne
+        - generic [ref=e191]:
+          - img [ref=e192]
+          - heading "TESTY MOTORYCZNE" [level=6] [ref=e195]
+          - paragraph [ref=e196]: Pomiar formy zawodników
+      - link "USŁUGI NA MIARĘ Wsparcie dla klubów" [ref=e198] [cursor=pointer]:
+        - /url: /uslugi-na-miare
+        - generic [ref=e199]:
+          - img [ref=e200]
+          - heading "USŁUGI NA MIARĘ" [level=6] [ref=e205]
+          - paragraph [ref=e206]: Wsparcie dla klubów
+    - generic [ref=e208]:
+      - generic [ref=e209]:
+        - heading "POLECANE KONSPEKTY TRENINGOWE" [level=2] [ref=e210]
+        - link "Zobacz wszystkie →" [ref=e211] [cursor=pointer]:
+          - /url: /oferta
+      - generic [ref=e212]:
+        - generic [ref=e214]:
+          - link "U-12 Trening koordynacyjny dla U-12 20 ćwiczeń poprawiających koordynację i zwinność młodych zawodników. 49,00 zł 4,9" [ref=e215] [cursor=pointer]:
+            - /url: /oferta/28
+            - generic [ref=e216]:
+              - img [ref=e217]
+              - generic [ref=e220]: U-12
+            - generic [ref=e221]:
+              - heading "Trening koordynacyjny dla U-12" [level=6] [ref=e222]
+              - paragraph [ref=e223]: 20 ćwiczeń poprawiających koordynację i zwinność młodych zawodników.
+              - generic [ref=e224]:
+                - heading "49,00 zł" [level=5] [ref=e225]
+                - generic [ref=e226]:
+                  - img [ref=e227]
+                  - text: 4,9
+          - button "Dodaj do koszyka" [ref=e233] [cursor=pointer]:
+            - generic [ref=e234]:
+              - img [ref=e236]
+              - text: Dodaj do koszyka
+        - generic [ref=e240]:
+          - 'link "Motoryka Pakiet testów motorycznych — juniorzy U15 Zestaw 8 standaryzowanych testów motorycznych dla kategorii U15: sprint 10/30 m, Yo-Yo IR1, skok w dal z miejsca, Illinois Agility Test. Zawiera arkusze pomiarowe i normy wiekowe. 49,00 zł 4,9" [ref=e241] [cursor=pointer]':
+            - /url: /oferta/24
+            - generic [ref=e242]:
+              - img [ref=e243]
+              - generic [ref=e246]: Motoryka
+            - generic [ref=e247]:
+              - heading "Pakiet testów motorycznych — juniorzy U15" [level=6] [ref=e248]
+              - paragraph [ref=e249]: "Zestaw 8 standaryzowanych testów motorycznych dla kategorii U15: sprint 10/30 m, Yo-Yo IR1, skok w dal z miejsca, Illinois Agility Test. Zawiera arkusze pomiarowe i normy wiekowe."
+              - generic [ref=e250]:
+                - heading "49,00 zł" [level=5] [ref=e251]
+                - generic [ref=e252]:
+                  - img [ref=e253]
+                  - text: 4,9
+          - button "Dodaj do koszyka" [ref=e259] [cursor=pointer]:
+            - generic [ref=e260]:
+              - img [ref=e262]
+              - text: Dodaj do koszyka
+        - generic [ref=e266]:
+          - link "Technika Trening techniczny z piłką Komplet 15 ćwiczeń doskonalących pierwszy kontakt, drybling i podanie. 59,00 zł 4,8" [ref=e267] [cursor=pointer]:
+            - /url: /oferta/29
+            - generic [ref=e268]:
+              - img [ref=e269]
+              - generic [ref=e275]: Technika
+            - generic [ref=e276]:
+              - heading "Trening techniczny z piłką" [level=6] [ref=e277]
+              - paragraph [ref=e278]: Komplet 15 ćwiczeń doskonalących pierwszy kontakt, drybling i podanie.
+              - generic [ref=e279]:
+                - heading "59,00 zł" [level=5] [ref=e280]
+                - generic [ref=e281]:
+                  - img [ref=e282]
+                  - text: 4,8
+          - button "Dodaj do koszyka" [ref=e288] [cursor=pointer]:
+            - generic [ref=e289]:
+              - img [ref=e291]
+              - text: Dodaj do koszyka
+        - generic [ref=e295]:
+          - link "Taktyka Konspekt treningowy — pressing wysoki Gotowy plan jednostki treningowej skupionej na pressingowym stylu gry. Obejmuje rozgrzewkę, ćwiczenia kształtujące i grę docelową 11v11 z instrukcją dla trenera. 29,00 zł 4,8" [ref=e296] [cursor=pointer]:
+            - /url: /oferta/22
+            - generic [ref=e297]:
+              - img [ref=e298]
+              - generic [ref=e301]: Taktyka
+            - generic [ref=e302]:
+              - heading "Konspekt treningowy — pressing wysoki" [level=6] [ref=e303]
+              - paragraph [ref=e304]: Gotowy plan jednostki treningowej skupionej na pressingowym stylu gry. Obejmuje rozgrzewkę, ćwiczenia kształtujące i grę docelową 11v11 z instrukcją dla trenera.
+              - generic [ref=e305]:
+                - heading "29,00 zł" [level=5] [ref=e306]
+                - generic [ref=e307]:
+                  - img [ref=e308]
+                  - text: 4,8
+          - button "Dodaj do koszyka" [ref=e314] [cursor=pointer]:
+            - generic [ref=e315]:
+              - img [ref=e317]
+              - text: Dodaj do koszyka
+    - generic [ref=e321]:
+      - generic [ref=e322]:
+        - heading "NASZE USŁUGI" [level=2] [ref=e323]
+        - link "Zobacz wszystkie →" [ref=e324] [cursor=pointer]:
+          - /url: /uslugi
+      - generic [ref=e325]:
+        - generic [ref=e328]:
+          - img [ref=e330]
+          - heading "Testy motoryczne" [level=6] [ref=e333]
+          - paragraph [ref=e334]: Profesjonalna ocena formy zawodników i raport indywidualny.
+          - link "Dowiedz się więcej" [ref=e335] [cursor=pointer]:
+            - /url: /uslugi/testy-motoryczne
+            - generic [ref=e336]:
+              - text: Dowiedz się więcej
+              - img [ref=e338]
+        - generic [ref=e343]:
+          - img [ref=e345]
+          - heading "Konspekty na zamówienie" [level=6] [ref=e355]
+          - paragraph [ref=e356]: Cykle treningowe szyte na miarę pod cel Twojego zespołu.
+          - link "Dowiedz się więcej" [ref=e357] [cursor=pointer]:
+            - /url: /uslugi/konspekty
+            - generic [ref=e358]:
+              - text: Dowiedz się więcej
+              - img [ref=e360]
+        - generic [ref=e365]:
+          - img [ref=e367]
+          - heading "Obozy i pokazy na żywo" [level=6] [ref=e372]
+          - paragraph [ref=e373]: Pokazowe zajęcia z naszymi trenerami w Twoim klubie.
+          - link "Dowiedz się więcej" [ref=e374] [cursor=pointer]:
+            - /url: /uslugi/obozy
+            - generic [ref=e375]:
+              - text: Dowiedz się więcej
+              - img [ref=e377]
+        - generic [ref=e382]:
+          - img [ref=e384]
+          - heading "Szkolenia dla trenerów" [level=6] [ref=e387]
+          - paragraph [ref=e388]: Warsztaty online i stacjonarne z metodyki nauczania.
+          - link "Dowiedz się więcej" [ref=e389] [cursor=pointer]:
+            - /url: /uslugi/szkolenia
+            - generic [ref=e390]:
+              - text: Dowiedz się więcej
+              - img [ref=e392]
+    - generic [ref=e396]:
+      - generic [ref=e397]:
+        - heading "NAJNOWSZE NA BLOGU" [level=2] [ref=e398]
+        - link "Przejdź do bloga →" [ref=e399] [cursor=pointer]:
+          - /url: /blog
+      - generic [ref=e400]:
+        - link "5 błędów młodych trenerów — i jak ich unikać 1 maja 2026 5 błędów młodych trenerów — i jak ich unikać Każdy trener na początku kariery popełnia podobne błędy. Poznaj je z wyprzedzeniem, żeby szybciej rozwijać swój warsztat i zdobywać zaufanie zawodników. Czytaj więcej" [ref=e402] [cursor=pointer]:
+          - /url: /blog/5-bledow-mlodych-trenerow-i-jak-ich-unikac
+          - generic [ref=e403]:
+            - img "5 błędów młodych trenerów — i jak ich unikać" [ref=e405]
+            - generic [ref=e406]:
+              - text: 1 maja 2026
+              - heading "5 błędów młodych trenerów — i jak ich unikać" [level=6] [ref=e407]
+              - paragraph [ref=e408]: Każdy trener na początku kariery popełnia podobne błędy. Poznaj je z wyprzedzeniem, żeby szybciej rozwijać swój warsztat i zdobywać zaufanie zawodników.
+            - generic [ref=e410]:
+              - text: Czytaj więcej
+              - img [ref=e411]
+        - 'link "Obrona strefowa vs. man-to-man: co wybrać dla swojego zespołu? 1 maja 2026 Obrona strefowa vs. man-to-man: co wybrać dla swojego zespołu? Każdy system obronny ma swoje zalety i ograniczenia. Dowiedz się, kiedy wybierać obronę strefową, a kiedy krycie indywidualne, i jak łączyć oba podejścia. Czytaj więcej" [ref=e415] [cursor=pointer]':
+          - /url: /blog/obrona-strefowa-vs-man-to-man-co-wybrac-dla-swojego-zespolu
+          - generic [ref=e416]:
+            - 'img "Obrona strefowa vs. man-to-man: co wybrać dla swojego zespołu?" [ref=e418]'
+            - generic [ref=e419]:
+              - text: 1 maja 2026
+              - 'heading "Obrona strefowa vs. man-to-man: co wybrać dla swojego zespołu?" [level=6] [ref=e420]'
+              - paragraph [ref=e421]: Każdy system obronny ma swoje zalety i ograniczenia. Dowiedz się, kiedy wybierać obronę strefową, a kiedy krycie indywidualne, i jak łączyć oba podejścia.
+            - generic [ref=e423]:
+              - text: Czytaj więcej
+              - img [ref=e424]
+        - link "Stałe fragmenty gry — dlaczego warto im poświęcić osobny trening? 1 maja 2026 Stałe fragmenty gry — dlaczego warto im poświęcić osobny trening? Rzuty rożne i wolne odpowiadają za niemal 30% goli na najwyższym poziomie. Sprawdź, jak efektywnie wdrożyć schematy SFG w swoim zespole. Czytaj więcej" [ref=e428] [cursor=pointer]:
+          - /url: /blog/stale-fragmenty-gry-dlaczego-warto-im-poswiecic-osobny-trening
+          - generic [ref=e429]:
+            - img "Stałe fragmenty gry — dlaczego warto im poświęcić osobny trening?" [ref=e431]
+            - generic [ref=e432]:
+              - text: 1 maja 2026
+              - heading "Stałe fragmenty gry — dlaczego warto im poświęcić osobny trening?" [level=6] [ref=e433]
+              - paragraph [ref=e434]: Rzuty rożne i wolne odpowiadają za niemal 30% goli na najwyższym poziomie. Sprawdź, jak efektywnie wdrożyć schematy SFG w swoim zespole.
+            - generic [ref=e436]:
+              - text: Czytaj więcej
+              - img [ref=e437]
+    - generic [ref=e442]:
+      - generic [ref=e443]:
+        - text: MASZ PYTANIE?
+        - heading "NAPISZ LUB ZADZWOŃ" [level=2] [ref=e444]
+        - paragraph [ref=e445]: Pomagamy dobrać konspekty i usługi do potrzeb Twojego zespołu. Skontaktuj się z nami — odpowiadamy w ciągu 24h.
+        - generic [ref=e446]:
+          - link "Telefon 726 104 787" [ref=e447] [cursor=pointer]:
+            - /url: tel:+48726104787
+            - img [ref=e449]
+            - generic [ref=e452]:
+              - text: Telefon
+              - paragraph [ref=e453]: 726 104 787
+          - link "E-mail nextstepmd@gmail.com" [ref=e454] [cursor=pointer]:
+            - /url: mailto:nextstepmd@gmail.com
+            - img [ref=e456]
+            - generic [ref=e459]:
+              - text: E-mail
+              - paragraph [ref=e460]: nextstepmd@gmail.com
+      - generic [ref=e462]:
+        - heading "Zapisz się na newsletter" [level=6] [ref=e463]
+        - generic [ref=e466]:
+          - textbox "Imię" [ref=e467]
+          - group
+        - generic [ref=e470]:
+          - textbox "Twój adres e-mail" [ref=e471]
+          - group
+        - button "ZAPISZ SIĘ" [ref=e472] [cursor=pointer]:
+          - generic [ref=e473]:
+            - text: ZAPISZ SIĘ
+            - img [ref=e475]
+        - generic [ref=e478]: Zapisując się akceptujesz politykę prywatności. Bez spamu, w każdej chwili możesz się wypisać.
+    - contentinfo [ref=e479]:
+      - generic [ref=e480]:
+        - generic [ref=e481]:
+          - generic [ref=e482]:
+            - generic [ref=e483]:
+              - img [ref=e485]
+              - heading "NEXTSTEP" [level=6] [ref=e491]
+            - paragraph [ref=e492]: Konspekty, wiedza i usługi dla trenerów oraz pasjonatów piłki nożnej. Trenuj z głową — od pierwszego treningu po wielki mecz.
+            - generic [ref=e493]:
+              - link [ref=e494] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e496]
+              - link [ref=e498] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e500]
+              - link [ref=e502] [cursor=pointer]:
+                - /url: "#"
+                - img [ref=e504]
+          - generic [ref=e506]:
+            - paragraph [ref=e507]: Kontakt
+            - group [ref=e508]:
+              - link "nextstepmd@gmail.com" [ref=e509] [cursor=pointer]:
+                - /url: mailto:nextstepmd@gmail.com
+              - link "726 104 787" [ref=e510] [cursor=pointer]:
+                - /url: tel:+48726104787
+              - paragraph [ref=e511]: ul. Zwycięstwa 11 lok. 325
+              - paragraph [ref=e512]: 11-040 Dobre Miasto
+              - paragraph [ref=e513]: woj. warmińsko-mazurskie
+              - paragraph [ref=e514]: "NIP: 7393813398"
+              - paragraph [ref=e515]: Next Step Marcin Dalecki
+        - separator [ref=e516]
+        - text: © 2026 NextStep. Wszelkie prawa zastrzeżone.

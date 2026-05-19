@@ -1,0 +1,26 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+**/.vs/
+
+# NuGet
+.nuget/
+*.nupkg
+*.snupkg
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local config with secrets
+appsettings.local.json

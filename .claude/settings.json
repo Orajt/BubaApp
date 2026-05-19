@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_evaluate",
+      "Bash(git checkout *)",
+      "Bash(git -C /home/marcin-jasiukiewicz/Documents/projects/DocumentShop log --oneline -5)",
+      "Bash(dotnet test *)",
+      "Read(//tmp/**)",
+      "mcp__playwright__browser_close",
+      "Bash(git -C /home/marcin-jasiukiewicz/Documents/projects/DocumentShop branch --show-current)",
+      "Bash(git -C /home/marcin-jasiukiewicz/Documents/projects/DocumentShop diff --stat)",
+      "Bash(git -C /home/marcin-jasiukiewicz/Documents/projects/DocumentShop status --short)",
+      "Bash(dotnet run *)",
+      "Bash(curl -sf -o /dev/null -w \"GET / -> %{http_code}\\\\n\" http://localhost:5085 --max-time 5)",
+      "Bash(curl -sf -o /dev/null -w \"GET /oferta -> %{http_code}\\\\n\" http://localhost:5085/oferta --max-time 5)",
+      "Bash(curl -s -o /dev/null -w \"HEAD / Retry-After=%header{retry-after} Status=%{http_code}\\\\n\" http://localhost:5085 --max-time 5)",
+      "Bash(curl -sf -o /dev/null -w \"%{http_code}\" http://localhost:5085 --max-time 3)",
+      "Bash(git mv *)",
+      "Bash(git reset *)",
+      "WebFetch(domain:github.com)",
+      "Bash(curl -sf -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5085 --max-time 3)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}

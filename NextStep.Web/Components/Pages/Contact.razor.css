@@ -1,0 +1,120 @@
+.ds-kontakt-hero {
+    background: #1A2030;
+    padding: 80px 0 64px;
+}
+
+.ds-kontakt-hero__inner {
+    max-width: 720px;
+}
+
+.ds-kontakt-hero__title-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 16px;
+    margin-bottom: 24px;
+}
+
+.ds-kontakt-hero__icon {
+    background: #8CC800;
+    border-radius: 50%;
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ds-kontakt-hero__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    align-items: center;
+}
+
+.ds-kontakt-hero__quick a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ds-kontakt-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 24px;
+    height: 100%;
+}
+
+.ds-kontakt-card {
+    padding: 32px 20px;
+    border-top: 3px solid #8CC800;
+    height: 100%;
+    width: 100%;
+    display: flex;
+}
+
+.ds-kontakt-card__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    flex: 1;
+    width: 100%;
+    justify-content: flex-start;
+}
+
+.ds-kontakt-card__label {
+    color: #8CC800;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    display: block;
+}
+
+.ds-kontakt-mapa {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+}
+
+.ds-kontakt-mapa iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 420px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(26, 32, 48, 0.08);
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .ds-kontakt-hero {
+        padding: 56px 0 40px;
+    }
+
+    .ds-kontakt-hero__title-row {
+        gap: 12px;
+    }
+
+    .ds-kontakt-hero__icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .ds-kontakt-hero__quick {
+        gap: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ds-kontakt-cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}

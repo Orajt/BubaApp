@@ -1,0 +1,203 @@
+@page "/oferta/{Id:int}"
+
+<PageTitle>@(Product?.Name ?? "Produkt") — NextStep</PageTitle>
+
+@if (Product is not null)
+{
+    <HeadContent>
+        <meta name="description" content="@Product.Description" />
+    </HeadContent>
+}
+
+<section class="ds-detail-hero">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudText Typo="Typo.h1"
+                 Style="color:#FFFFFF; font-weight:800; font-size:clamp(2rem, 5vw, 3rem); line-height:1.15; letter-spacing:-0.5px;">
+            @(Product?.Name ?? "Produkt")
+        </MudText>
+        <MudButton Variant="Variant.Text" Style="color:#8CC800; font-weight:700; padding-left:0;" Href="/oferta">
+            ← Wróć do oferty
+        </MudButton>
+    </MudContainer>
+</section>
+
+<section class="ds-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        @if (NotFound)
+        {
+            <MudAlert Severity="Severity.Warning" Class="mb-4">
+                Produkt nie istnieje lub nie jest już dostępny.
+            </MudAlert>
+            <MudButton Variant="Variant.Text" Style="color:#8CC800; font-weight:700;" Href="/oferta">
+                ← Wróć do oferty
+            </MudButton>
+        }
+        else if (Product is not null)
+        {
+            <AuthorizeView Roles="Admin">
+                <MudButton Variant="Variant.Outlined"
+                           StartIcon="@Icons.Material.Filled.Edit"
+                           Style="color:#8CC800; border-color:#8CC800; font-weight:700;"
+                           Href="@($"/admin/product/edit/{Product!.Id}")"
+                           Class="mb-4">
+                    Edytuj produkt
+                </MudButton>
+            </AuthorizeView>
+
+            <MudGrid Class="mb-8">
+                <MudItem xs="12" md="5">
+                    @if (!string.IsNullOrEmpty(Product.CoverImageUrl))
+                    {
+                        <img src="@Product.CoverImageUrl" alt="@Product.Name"
+                             style="width:100%; height:auto; border-radius:12px; box-shadow:0 12px 28px rgba(26,32,48,.12);" />
+                    }
+                    else
+                    {
+                        <div style="background:@Product.Category.ColorGradient; min-height:320px; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                            <MudIcon Icon="@ResolveIcon(Product.Category.Icon)" Style="color:rgba(255,255,255,0.9); font-size:6rem;" />
+                        </div>
+                    }
+                </MudItem>
+                <MudItem xs="12" md="7">
+                    <div class="ds-detail-meta-bar">
+                        <span class="ds-product-badge">@Product.Category.Name</span>
+                        <span class="ds-detail-rating">
+                            <MudIcon Icon="@Icons.Material.Filled.Star" Style="color:#8CC800;" Size="Size.Small" />
+                            <MudText Typo="Typo.body2" Style="color:#8CC800; font-weight:700;">
+                                @Product.Rating.ToString("0.0", PlCulture)
+                            </MudText>
+                        </span>
+                    </div>
+                    <MudText Typo="Typo.h3" Style="color:#8CC800; font-weight:800;" Class="mb-4">
+                        @Product.Price.ToString("C", PlCulture)
+                    </MudText>
+                    <MudText Typo="Typo.body1" Class="mb-5" Style="color:#555870; line-height:1.7;">
+                        @Product.Description
+                    </MudText>
+
+                    <MudGrid Class="mb-6" Spacing="2">
+                        <MudItem xs="4">
+                            <div class="ds-detail-tile">
+                                <MudIcon Icon="@Icons.Material.Filled.FlashOn" Class="ds-detail-tile-icon" />
+                                <div class="ds-detail-tile-label">Natychmiastowy dostęp</div>
+                            </div>
+                        </MudItem>
+                        <MudItem xs="4">
+                            <div class="ds-detail-tile">
+                                <MudIcon Icon="@Icons.Material.Filled.Lock" Class="ds-detail-tile-icon" />
+                                <div class="ds-detail-tile-label">Płatność PayU</div>
+                            </div>
+                        </MudItem>
+                        <MudItem xs="4">
+                            <div class="ds-detail-tile">
+                                <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Class="ds-detail-tile-icon" />
+                                <div class="ds-detail-tile-label">@FileFormat</div>
+                            </div>
+                        </MudItem>
+                    </MudGrid>
+
+                    <form action="/cart/add" method="post" style="width:100%;">
+                        <AntiforgeryToken />
+                        <input type="hidden" name="productId" value="@Product.Id" />
+                        <input type="hidden" name="returnUrl" value="@($"/oferta/{Product.Id}")" />
+                        <MudButton ButtonType="ButtonType.Submit"
+                                   Variant="Variant.Filled"
+                                   Size="Size.Large"
+                                   FullWidth="true"
+                                   Style="background:#8CC800; color:#1A2030; font-weight:700; font-size:1.05rem;"
+                                   StartIcon="@Icons.Material.Filled.ShoppingCart">
+                            Dodaj do koszyka — @Product.Price.ToString("C", PlCulture)
+                        </MudButton>
+                    </form>
+                </MudItem>
+            </MudGrid>
+
+            @if (!string.IsNullOrEmpty(HtmlContent))
+            {
+                <MudDivider Class="mb-6" />
+                <div class="article-content">
+                    @((MarkupString)HtmlContent)
+                </div>
+                <MudDivider Class="mt-8 mb-4" />
+            }
+
+            <MudButton Variant="Variant.Text" Style="color:#8CC800; font-weight:700;" Href="/oferta">
+                ← Wróć do oferty
+            </MudButton>
+        }
+    </MudContainer>
+</section>
+
+@if (RelatedProducts.Count > 0)
+{
+    <section class="ds-section" style="background:#F4F6FA; padding:64px 0;">
+        <MudContainer MaxWidth="MaxWidth.Large">
+            <MudText Typo="Typo.h2" Style="color:#1A2030; font-weight:800; margin-bottom:24px;">
+                Może Cię zainteresować
+            </MudText>
+            <MudGrid>
+                @foreach (var related in RelatedProducts)
+                {
+                    <MudItem xs="12" sm="6" md="3" Class="d-flex">
+                        <MudCard Elevation="2" Class="ds-product-card h-100 w-100">
+                            <a href="/oferta/@related.Id" class="ds-card-link">
+                                <div class="ds-product-image">
+                                    @{
+                                        var thumb = !string.IsNullOrEmpty(related.ThumbnailMdUrl)
+                                            ? related.ThumbnailMdUrl
+                                            : related.CoverImageUrl;
+                                    }
+                                    @if (!string.IsNullOrEmpty(thumb))
+                                    {
+                                        <img src="@thumb" alt="@related.Name" loading="lazy" class="ds-product-thumb" />
+                                    }
+                                    else
+                                    {
+                                        <div class="ds-product-image-fallback" style="background:@related.Category.ColorGradient;">
+                                            <MudIcon Icon="@ResolveIcon(related.Category.Icon)" Style="color:rgba(255,255,255,0.85); font-size:4rem;" />
+                                        </div>
+                                    }
+                                    <span class="ds-product-badge">@related.Category.Name</span>
+                                </div>
+                                <MudCardContent>
+                                    <MudText Typo="Typo.h6" Style="font-weight:800; color:#1A2030; line-height:1.3;">
+                                        @related.Name
+                                    </MudText>
+                                    @if (!string.IsNullOrEmpty(related.Description))
+                                    {
+                                        <MudText Typo="Typo.body2" Style="color:#555870; margin-top:8px;" Class="ds-product-desc">
+                                            @related.Description
+                                        </MudText>
+                                    }
+                                    <div class="d-flex align-center justify-space-between mt-3">
+                                        <MudText Typo="Typo.h5" Style="color:#8CC800; font-weight:800;">
+                                            @related.Price.ToString("C", PlCulture)
+                                        </MudText>
+                                        <MudText Typo="Typo.caption" Style="color:#555870;">
+                                            <MudIcon Icon="@Icons.Material.Filled.Star" Size="Size.Small" Style="color:#8CC800; vertical-align:middle;" />
+                                            @related.Rating.ToString("0.0", PlCulture)
+                                        </MudText>
+                                    </div>
+                                </MudCardContent>
+                            </a>
+                            <MudCardActions Class="px-4 pb-4">
+                                <form action="/cart/add" method="post" class="ds-add-to-cart-form">
+                                    <AntiforgeryToken />
+                                    <input type="hidden" name="productId" value="@related.Id" />
+                                    <input type="hidden" name="returnUrl" value="@($"/oferta/{Product!.Id}")" />
+                                    <MudButton ButtonType="ButtonType.Submit"
+                                               Variant="Variant.Filled"
+                                               FullWidth="true"
+                                               Style="background:#8CC800; color:#1A2030; font-weight:700;"
+                                               StartIcon="@Icons.Material.Filled.ShoppingCart">
+                                        Dodaj do koszyka
+                                    </MudButton>
+                                </form>
+                            </MudCardActions>
+                        </MudCard>
+                    </MudItem>
+                }
+            </MudGrid>
+        </MudContainer>
+    </section>
+}

@@ -1,0 +1,169 @@
+/* ===== HERO ===== */
+.ds-oferta-hero {
+    background: #1A2030;
+    border-bottom: 4px solid #8CC800;
+    padding: 80px 0;
+}
+
+@media (max-width: 600px) {
+    .ds-oferta-hero { padding: 56px 0; }
+}
+
+/* ===== FILTER CHIPS ===== */
+.ds-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+    padding: 4px 0;
+}
+
+.ds-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1px solid #D7DCE5;
+    color: #1A2030;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all .18s ease;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.ds-filter-chip:hover {
+    border-color: #8CC800;
+    color: #8CC800;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(140, 200, 0, 0.15);
+}
+
+.ds-filter-chip.is-active {
+    background: #8CC800;
+    border-color: #8CC800;
+    color: #1A2030;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(140, 200, 0, 0.35);
+}
+
+.ds-filter-chip.is-active:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(140, 200, 0, 0.45);
+}
+
+@media (max-width: 600px) {
+    .ds-filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin-left: -16px;
+        margin-right: -16px;
+        padding: 4px 16px;
+    }
+    .ds-filter-bar::-webkit-scrollbar { display: none; }
+}
+
+/* ===== PRODUCT CARD (mirrors PolecaneKonspekty + thumbnail) ===== */
+.ds-product-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    transition: transform .2s ease, box-shadow .2s ease;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.ds-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(26, 32, 48, .18);
+}
+
+.ds-card-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.ds-card-link ::deep .mud-card-content {
+    flex: 1 1 auto;
+}
+
+.ds-product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: #EEF0F5;
+}
+
+.ds-product-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+}
+
+.ds-product-card:hover .ds-product-thumb {
+    transform: scale(1.04);
+}
+
+.ds-product-image-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #8CC800;
+    color: #1A2030;
+    font-weight: 800;
+    font-size: .7rem;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+
+.ds-add-to-cart-form {
+    width: 100%;
+}
+
+/* ===== EMPTY STATE ===== */
+.ds-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 24px;
+    background: #FFFFFF;
+    border: 1px dashed #D7DCE5;
+    border-radius: 12px;
+}
+
+/* ===== PAGINATION ===== */
+.ds-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    margin: 48px auto 0;
+    padding: 8px 16px;
+    background: #FFFFFF;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(26, 32, 48, .08);
+}

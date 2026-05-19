@@ -1,0 +1,222 @@
+/* ===== HERO ===== */
+.ds-checkout-hero {
+    background: linear-gradient(135deg, #1A2030 0%, #232a3d 100%);
+    padding: 56px 0 64px;
+    color: white;
+    border-bottom: 4px solid #8CC800;
+}
+
+.ds-checkout-hero-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.ds-checkout-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ds-checkout-hero-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.ds-checkout-hero-step .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.ds-checkout-hero-step .label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ds-checkout-hero-step.is-active {
+    color: white;
+}
+
+.ds-checkout-hero-step.is-active .num {
+    background: #8CC800;
+    color: #1A2030;
+    border-color: #8CC800;
+}
+
+.ds-checkout-hero-step.is-done {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ds-checkout-hero-step.is-done .num {
+    background: rgba(140, 200, 0, 0.2);
+    color: #8CC800;
+    border-color: #8CC800;
+}
+
+.ds-checkout-hero-divider {
+    width: 28px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== SECTION ===== */
+.ds-checkout-section {
+    background: #F4F6FA;
+    padding: 56px 0 80px;
+    min-height: 60vh;
+}
+
+.ds-checkout-empty {
+    background: white;
+    border-radius: 20px;
+    padding: 64px 40px;
+    text-align: center;
+    border-top: 4px solid #8CC800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ds-checkout-card {
+    background: white;
+    border-radius: 20px;
+    padding: 16px 16px 24px;
+    border-top: 4px solid #8CC800;
+    box-shadow: 0 4px 16px rgba(26, 32, 48, 0.06);
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.ds-checkout-items {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ds-checkout-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(26, 32, 48, 0.06);
+}
+
+.ds-checkout-item:last-child {
+    border-bottom: none;
+}
+
+.ds-checkout-item-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ds-checkout-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ds-checkout-item-name {
+    color: #1A2030;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.ds-checkout-item-price {
+    color: #1A2030;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ds-checkout-divider {
+    height: 1px;
+    background: rgba(26, 32, 48, 0.08);
+    margin: 24px 0 0;
+}
+
+.ds-checkout-totals {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ds-checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    color: #555870;
+    font-size: 0.95rem;
+}
+
+.ds-checkout-total-row strong {
+    color: #1A2030;
+    font-weight: 800;
+}
+
+.ds-checkout-total-row--final strong {
+    color: #8CC800;
+    font-size: 1.6rem;
+}
+
+.ds-checkout-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 16px 0;
+}
+
+/* ===== STATUS BANNER ===== */
+.ds-confirm-status {
+    text-align: center;
+    padding: 32px 16px 16px;
+    border-radius: 12px;
+}
+
+.ds-confirm-status.is-completed {
+    color: #8CC800;
+}
+
+.ds-confirm-status.is-pending {
+    color: #f0a020;
+}
+
+.ds-confirm-status.is-cancelled {
+    color: #d32f2f;
+}
+
+@media (max-width: 700px) {
+    .ds-checkout-hero {
+        padding: 40px 0;
+    }
+
+    .ds-checkout-hero-step .label {
+        display: none;
+    }
+
+    .ds-checkout-section {
+        padding: 32px 0 56px;
+    }
+}
