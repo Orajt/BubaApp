@@ -10,29 +10,29 @@ After the `extract-platform-libraries` refactor the solution is split into 4 pro
 
 | Project | SDK | Role | Contains |
 |---------|-----|------|----------|
-| `NextStep.Core` | `Microsoft.NET.Sdk` + `FrameworkReference Microsoft.AspNetCore.App` | Domain model — bez logiki, bez I/O | Encje EF (`Data/Entities/*`), `ApplicationDbContext`, `ApplicationUser`, migracje, `Common/` (Result, DTO, PagedResult), `Models/` (request/form models) |
-| `NextStep.Infrastructure` | `Microsoft.NET.Sdk` + `FrameworkReference Microsoft.AspNetCore.App` | Logika biznesowa + integracje | `Services/*`, `Controllers/*`, Email/Payments/RateLimiting/Hangfire/FileUpload/ImageResize/Asset services, extension methods `AddNextStep*` |
-| `NextStep.Shared.UI` | `Microsoft.NET.Sdk.Razor` (RazorClassLibrary) | Reużywalne Blazor UI | Layouty (MainLayout, NavMenu, SiteHeader, SiteFooter), Identity Account pages, panel `/admin/*`, dialogs, RichTextEditor, ImageUpload, `ArticleComments` itd. + statyki `wwwroot/` |
-| `NextStep.Web` | `Microsoft.NET.Sdk.Web` | Konkretny konsument (brand) | Tylko strony brand-specific (`Components/Pages/*` z marketingowym copy), `Components/Shop/*`, `Data/Seed/DataSeeder.cs`, brand `wwwroot/` (logo, hero gradients), `Program.cs` bootstrap przez `AddNextStep*` |
-| `NextStep.Tests` | `Microsoft.NET.Sdk` | xUnit testy serwisów + domain | Wszystkie testy platformowe i brand |
+| `Logopedia.Core` | `Microsoft.NET.Sdk` + `FrameworkReference Microsoft.AspNetCore.App` | Domain model — bez logiki, bez I/O | Encje EF (`Data/Entities/*`), `ApplicationDbContext`, `ApplicationUser`, migracje, `Common/` (Result, DTO, PagedResult), `Models/` (request/form models) |
+| `Logopedia.Infrastructure` | `Microsoft.NET.Sdk` + `FrameworkReference Microsoft.AspNetCore.App` | Logika biznesowa + integracje | `Services/*`, `Controllers/*`, Email/Payments/RateLimiting/Hangfire/FileUpload/ImageResize/Asset services, extension methods `AddLogopedia*` |
+| `Logopedia.Shared.UI` | `Microsoft.NET.Sdk.Razor` (RazorClassLibrary) | Reużywalne Blazor UI | Layouty (MainLayout, NavMenu, SiteHeader, SiteFooter), Identity Account pages, panel `/admin/*`, dialogs, RichTextEditor, ImageUpload, `ArticleComments` itd. + statyki `wwwroot/` |
+| `Logopedia.Web` | `Microsoft.NET.Sdk.Web` | Konkretny konsument (brand) | Tylko strony brand-specific (`Components/Pages/*` z marketingowym copy), `Components/Shop/*`, `Data/Seed/DataSeeder.cs`, brand `wwwroot/` (logo, hero gradients), `Program.cs` bootstrap przez `AddLogopedia*` |
+| `Logopedia.Tests` | `Microsoft.NET.Sdk` | xUnit testy serwisów + domain | Wszystkie testy platformowe i brand |
 
 ### Reference graph — kierunek zależności
 
 ```
-NextStep.Core            ──┐
-  ↑                        │ (NextStep.Core nigdy nie referuje nic poza frameworkiem)
-NextStep.Infrastructure  ──┘
-  ↑                          (NextStep.Infrastructure referuje tylko Core)
-NextStep.Shared.UI       ──┐
+Logopedia.Core            ──┐
+  ↑                        │ (Logopedia.Core nigdy nie referuje nic poza frameworkiem)
+Logopedia.Infrastructure  ──┘
+  ↑                          (Logopedia.Infrastructure referuje tylko Core)
+Logopedia.Shared.UI       ──┐
   ↑                        │ (Shared.UI referuje Core + Infrastructure)
-NextStep.Web             ──┘ (Web referuje wszystko)
+Logopedia.Web             ──┘ (Web referuje wszystko)
 ```
 
 **Reguły niezmienne**:
-- `NextStep.Core` **nie** referuje żadnego z pozostałych projektów platformy
-- `NextStep.Infrastructure` **nie** referuje `NextStep.Shared.UI` ani `NextStep.Web` (jeśli serwis potrzebuje UI callback, definiuj interfejs w Infrastructure, implementuj go w Shared.UI/Web)
-- `NextStep.Shared.UI` **nie** referuje `NextStep.Web` (Shared.UI musi działać samodzielnie z mock-danymi)
-- `NextStep.Web` może referować wszystkie 3 biblioteki
+- `Logopedia.Core` **nie** referuje żadnego z pozostałych projektów platformy
+- `Logopedia.Infrastructure` **nie** referuje `Logopedia.Shared.UI` ani `Logopedia.Web` (jeśli serwis potrzebuje UI callback, definiuj interfejs w Infrastructure, implementuj go w Shared.UI/Web)
+- `Logopedia.Shared.UI` **nie** referuje `Logopedia.Web` (Shared.UI musi działać samodzielnie z mock-danymi)
+- `Logopedia.Web` może referować wszystkie 3 biblioteki
 
 Każdy ProjectReference w przeciwnym kierunku = błąd, do odrzucenia w review.
 
@@ -40,60 +40,60 @@ Każdy ProjectReference w przeciwnym kierunku = błąd, do odrzucenia w review.
 
 | Typ zmiany | Projekt | Folder |
 |------------|---------|--------|
-| Nowa encja EF | `NextStep.Core` | `Data/Entities/` |
-| Migracja EF | `NextStep.Core` | `Data/Migrations/` (komenda: `dotnet ef migrations add <Name> --project NextStep.Core --startup-project NextStep.Web`) |
-| Nowy `DbSet<>` lub fluent config | `NextStep.Core` | `Data/ApplicationDbContext.cs` |
-| Nowy DTO / ViewModel / form model | `NextStep.Core` | `Common/` (DTO) lub `Models/` (form-bound) |
-| Nowy serwis domeny (`XyzService` + `IXyzService`) | `NextStep.Infrastructure` | `Services/` |
-| Nowy integracyjny adapter (HTTP, SMTP, payment gateway) | `NextStep.Infrastructure` | `Services/<Domain>/` (np. `Services/Payments/`) lub root `Infrastructure/` |
-| Nowy Hangfire job | `NextStep.Infrastructure` | `Hangfire/` |
-| Nowy controller API (`/api/...`) | `NextStep.Infrastructure` | `Controllers/` — wymagany `AddApplicationPart` w Web's `Program.cs` |
-| Nowy reużywalny komponent Blazor (admin CRUD shell, layout, login form, listingi) | `NextStep.Shared.UI` | `Components/Admin/` lub `Components/Shared/` lub `Components/Layout/` |
-| Nowa strona brand-specific (Home, Blog, ProductDetail z marketingowym copy) | `NextStep.Web` | `Components/Pages/` |
-| Nowa strona koszyka/checkout zawierająca brand copy | `NextStep.Web` | `Components/Shop/` |
-| Seed danych | `NextStep.Web` | `Data/Seed/` (każdy konsument ma własny seed) |
-| Sekcja `appsettings` | `NextStep.Web/appsettings.json` | POCO `XOptions` mieszka w `NextStep.Infrastructure` lub `NextStep.Core`, sekcja JSON tylko w Web |
-| Test xUnit | `NextStep.Tests` | Folder mirroruje strukturę projektu testowanego |
+| Nowa encja EF | `Logopedia.Core` | `Data/Entities/` |
+| Migracja EF | `Logopedia.Core` | `Data/Migrations/` (komenda: `dotnet ef migrations add <Name> --project Logopedia.Core --startup-project Logopedia.Web`) |
+| Nowy `DbSet<>` lub fluent config | `Logopedia.Core` | `Data/ApplicationDbContext.cs` |
+| Nowy DTO / ViewModel / form model | `Logopedia.Core` | `Common/` (DTO) lub `Models/` (form-bound) |
+| Nowy serwis domeny (`XyzService` + `IXyzService`) | `Logopedia.Infrastructure` | `Services/` |
+| Nowy integracyjny adapter (HTTP, SMTP, payment gateway) | `Logopedia.Infrastructure` | `Services/<Domain>/` (np. `Services/Payments/`) lub root `Infrastructure/` |
+| Nowy Hangfire job | `Logopedia.Infrastructure` | `Hangfire/` |
+| Nowy controller API (`/api/...`) | `Logopedia.Infrastructure` | `Controllers/` — wymagany `AddApplicationPart` w Web's `Program.cs` |
+| Nowy reużywalny komponent Blazor (admin CRUD shell, layout, login form, listingi) | `Logopedia.Shared.UI` | `Components/Admin/` lub `Components/Shared/` lub `Components/Layout/` |
+| Nowa strona brand-specific (Home, Blog, ProductDetail z marketingowym copy) | `Logopedia.Web` | `Components/Pages/` |
+| Nowa strona koszyka/checkout zawierająca brand copy | `Logopedia.Web` | `Components/Shop/` |
+| Seed danych | `Logopedia.Web` | `Data/Seed/` (każdy konsument ma własny seed) |
+| Sekcja `appsettings` | `Logopedia.Web/appsettings.json` | POCO `XOptions` mieszka w `Logopedia.Infrastructure` lub `Logopedia.Core`, sekcja JSON tylko w Web |
+| Test xUnit | `Logopedia.Tests` | Folder mirroruje strukturę projektu testowanego |
 
 ### Heurystyka brand-specific vs reusable
 
-Komponent jest **brand-specific** (→ `NextStep.Web`) jeśli spełnia którykolwiek warunek:
+Komponent jest **brand-specific** (→ `Logopedia.Web`) jeśli spełnia którykolwiek warunek:
 - Zawiera marketingowy copy w polskim (slogan, treść hero, opisy oferty)
 - Używa brand-specific gradientów / kolorów / ikonek wprost w markupie (poza CSS custom properties z `app.css`)
 - Renderuje konkretne dane brandowe (np. listę nazw konspektów piłkarskich, listę usług trenera)
 - Linkuje do konkretnych route'ów brandowych jako stała (np. `/motor-tests`)
 
-Komponent jest **reusable** (→ `NextStep.Shared.UI`) jeśli:
+Komponent jest **reusable** (→ `Logopedia.Shared.UI`) jeśli:
 - Pobiera dane przez `[Parameter]` (nie ma stałych danych w kodzie)
-- Branding pochodzi z `_content/NextStep.Shared.UI/app.css` lub CSS custom properties (`--brand-accent`)
+- Branding pochodzi z `_content/Logopedia.Shared.UI/app.css` lub CSS custom properties (`--brand-accent`)
 - Logika kontroli (uprawnienia, walidacje, lifecycle) jest niezależna od konkretnego brandu
 
-**Wątpliwości** → trzymaj w `NextStep.Web` (przeniesienie do Shared.UI później jest tańsze niż wyciąganie brand-leaków z Shared.UI).
+**Wątpliwości** → trzymaj w `Logopedia.Web` (przeniesienie do Shared.UI później jest tańsze niż wyciąganie brand-leaków z Shared.UI).
 
 ### Namespace mapping
 
 | Klasa typu | Namespace prefix |
 |------------|------------------|
-| Encja, DbContext, ApplicationUser | `NextStep.Core.Data` lub `NextStep.Core.Data.Entities` |
-| Migracja EF | `NextStep.Core.Data.Migrations` |
-| Result, DTO, PagedResult | `NextStep.Core.Common` |
-| Form model | `NextStep.Core.Models` |
-| Serwis domeny | `NextStep.Infrastructure.Services` |
-| Email/Payments integracja | `NextStep.Infrastructure.Services.Email` / `Services.Payments` |
-| RateLimiting / Hangfire / FileUpload | `NextStep.Infrastructure.RateLimiting` / `Hangfire` (lub root `NextStep.Infrastructure`) |
-| Controller API | `NextStep.Infrastructure.Controllers` |
-| Reusable komponent | `NextStep.Shared.UI.Components.<Folder>` |
-| Brand strona | `NextStep.Web.Components.Pages` / `Components.Shop` |
+| Encja, DbContext, ApplicationUser | `Logopedia.Core.Data` lub `Logopedia.Core.Data.Entities` |
+| Migracja EF | `Logopedia.Core.Data.Migrations` |
+| Result, DTO, PagedResult | `Logopedia.Core.Common` |
+| Form model | `Logopedia.Core.Models` |
+| Serwis domeny | `Logopedia.Infrastructure.Services` |
+| Email/Payments integracja | `Logopedia.Infrastructure.Services.Email` / `Services.Payments` |
+| RateLimiting / Hangfire / FileUpload | `Logopedia.Infrastructure.RateLimiting` / `Hangfire` (lub root `Logopedia.Infrastructure`) |
+| Controller API | `Logopedia.Infrastructure.Controllers` |
+| Reusable komponent | `Logopedia.Shared.UI.Components.<Folder>` |
+| Brand strona | `Logopedia.Web.Components.Pages` / `Components.Shop` |
 
 `namespace` w pliku **musi** odpowiadać folderowi w obrębie projektu (zgodnie z `<RootNamespace>` w csproj). Niezgodność = błąd compile-time z file-scoped namespaces od .NET 6+.
 
 ### DI registration — extension methods only
 
-Nowy serwis w `NextStep.Infrastructure` rejestruje się **wyłącznie** w odpowiedniej metodzie w `NextStep.Infrastructure/Extensions/ServiceCollectionExtensions.cs` — nigdy bezpośrednio w `NextStep.Web/Program.cs`.
+Nowy serwis w `Logopedia.Infrastructure` rejestruje się **wyłącznie** w odpowiedniej metodzie w `Logopedia.Infrastructure/Extensions/ServiceCollectionExtensions.cs` — nigdy bezpośrednio w `Logopedia.Web/Program.cs`.
 
 ```csharp
-// ✅ NextStep.Infrastructure/Extensions/ServiceCollectionExtensions.cs
-public static IServiceCollection AddNextStepInfrastructure(this IServiceCollection services, IConfiguration config)
+// ✅ Logopedia.Infrastructure/Extensions/ServiceCollectionExtensions.cs
+public static IServiceCollection AddLogopediaInfrastructure(this IServiceCollection services, IConfiguration config)
 {
     services.AddScoped<IProductService, ProductService>();
     services.AddScoped<INewlyAddedService, NewlyAddedService>();  // ← dodajesz tu
@@ -103,70 +103,70 @@ public static IServiceCollection AddNextStepInfrastructure(this IServiceCollecti
 ```
 
 ```csharp
-// ❌ NextStep.Web/Program.cs — nie dodawaj tutaj rejestracji serwisów platformowych
+// ❌ Logopedia.Web/Program.cs — nie dodawaj tutaj rejestracji serwisów platformowych
 builder.Services.AddScoped<INewlyAddedService, NewlyAddedService>();  // nope
 ```
 
-Jeśli serwis jest brand-specific (działa tylko z danymi konkretnego konsumenta — np. `FootballPlanRecommendationService`), rejestracja idzie do `Program.cs` Web bezpośrednio. Linia kategorii: czy ten serwis miałby sens w drugim projekcie NextStep?
+Jeśli serwis jest brand-specific (działa tylko z danymi konkretnego konsumenta — np. `FootballPlanRecommendationService`), rejestracja idzie do `Program.cs` Web bezpośrednio. Linia kategorii: czy ten serwis miałby sens w drugim projekcie Logopedia?
 
 #### Mapowanie domeny → extension method
 
 | Domena | Extension method |
 |--------|------------------|
-| EF Core + DbContext factory + scoped wrapper | `AddNextStepCore(connectionString)` |
-| ASP.NET Identity (role Admin/Customer, policy "AdminOnly") | `AddNextStepIdentity()` |
-| Wszystkie `IXyzService` z `Services/` + asset services + `HttpContextAccessor` + `OrphanFileSweepService` | `AddNextStepInfrastructure(config)` |
-| RateLimiter (`RateLimitingOptions`, partition resolver, policies, ForwardedHeaders) | `AddNextStepRateLimiter(config)` |
-| Hangfire + Hangfire.PostgreSql | `AddNextStepHangfire(connectionString)` |
-| `SmtpEmailSender`, `EmailService`, `IdentityEmailSender`, `EmailAssetProvider` | `AddNextStepEmail(config)` |
-| `IPaymentService` (Mock w dev, PayU w prod) | `AddNextStepPayments()` |
+| EF Core + DbContext factory + scoped wrapper | `AddLogopediaCore(connectionString)` |
+| ASP.NET Identity (role Admin/Customer, policy "AdminOnly") | `AddLogopediaIdentity()` |
+| Wszystkie `IXyzService` z `Services/` + asset services + `HttpContextAccessor` + `OrphanFileSweepService` | `AddLogopediaInfrastructure(config)` |
+| RateLimiter (`RateLimitingOptions`, partition resolver, policies, ForwardedHeaders) | `AddLogopediaRateLimiter(config)` |
+| Hangfire + Hangfire.PostgreSql | `AddLogopediaHangfire(connectionString)` |
+| `SmtpEmailSender`, `EmailService`, `IdentityEmailSender`, `EmailAssetProvider` | `AddLogopediaEmail(config)` |
+| `IPaymentService` (Mock w dev, PayU w prod) | `AddLogopediaPayments()` |
 
 ### EF Core migrations po refactorze
 
 ```bash
 # Dodanie migracji
-dotnet ef migrations add <Name> --project NextStep.Core --startup-project NextStep.Web
+dotnet ef migrations add <Name> --project Logopedia.Core --startup-project Logopedia.Web
 
 # Apply migracji
-dotnet ef database update --project NextStep.Core --startup-project NextStep.Web
+dotnet ef database update --project Logopedia.Core --startup-project Logopedia.Web
 
 # Lista migracji
-dotnet ef migrations list --project NextStep.Core --startup-project NextStep.Web
+dotnet ef migrations list --project Logopedia.Core --startup-project Logopedia.Web
 ```
 
 `--project` wskazuje gdzie ŻYJĄ migracje (Core), `--startup-project` wskazuje gdzie żyje `Program.cs` + connection string (Web). Pomięcie któregoś = `Unable to create a 'DbContext'`.
 
 ### Statyki Razor Class Library
 
-`NextStep.Shared.UI/wwwroot/app.css` jest dostępne pod `_content/NextStep.Shared.UI/app.css` w runtime — link w `NextStep.Web/Components/App.razor`:
+`Logopedia.Shared.UI/wwwroot/app.css` jest dostępne pod `_content/Logopedia.Shared.UI/app.css` w runtime — link w `Logopedia.Web/Components/App.razor`:
 
 ```html
-<link rel="stylesheet" href="_content/NextStep.Shared.UI/app.css" />
-<link rel="stylesheet" href="brand.css" />   <!-- brand overrides z NextStep.Web/wwwroot -->
+<link rel="stylesheet" href="_content/Logopedia.Shared.UI/app.css" />
+<link rel="stylesheet" href="brand.css" />   <!-- brand overrides z Logopedia.Web/wwwroot -->
 ```
 
-Skrypty z RCL referuj analogicznie: `<script src="_content/NextStep.Shared.UI/js/foo.js"></script>`.
+Skrypty z RCL referuj analogicznie: `<script src="_content/Logopedia.Shared.UI/js/foo.js"></script>`.
 
 ### Routing — Components/Account/* i Components/Admin/* z RCL
 
-Aby router `NextStep.Web/Components/Routes.razor` znalazł strony `@page "/Account/Login"` i `@page "/admin/products"` zdefiniowane w RCL, dodaj `AdditionalAssemblies` do `<Router>`:
+Aby router `Logopedia.Web/Components/Routes.razor` znalazł strony `@page "/Account/Login"` i `@page "/admin/products"` zdefiniowane w RCL, dodaj `AdditionalAssemblies` do `<Router>`:
 
 ```razor
 <Router AppAssembly="typeof(Program).Assembly"
-        AdditionalAssemblies="new[] { typeof(NextStep.Shared.UI.Components.Layout.MainLayout).Assembly }">
+        AdditionalAssemblies="new[] { typeof(Logopedia.Shared.UI.Components.Layout.MainLayout).Assembly }">
     …
 </Router>
 ```
 
 Bez tego strony z RCL zwracają 404.
 
-### Controllers z `NextStep.Infrastructure`
+### Controllers z `Logopedia.Infrastructure`
 
 Kontrolery żyją w innym assembly niż Web — wymagana rejestracja Application Part w `Program.cs`:
 
 ```csharp
 builder.Services.AddControllersWithViews()
-    .AddApplicationPart(typeof(NextStep.Infrastructure.Controllers.PaymentController).Assembly);
+    .AddApplicationPart(typeof(Logopedia.Infrastructure.Controllers.PaymentController).Assembly);
 ```
 
 Pomięcie = routing nie znajdzie `[Route("api/...")]` w kontrolerach z Infrastructure.
@@ -178,48 +178,48 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddControllersWithViews()
-    .AddApplicationPart(typeof(NextStep.Infrastructure.Controllers.PaymentController).Assembly);
+    .AddApplicationPart(typeof(Logopedia.Infrastructure.Controllers.PaymentController).Assembly);
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddScoped<IdentityRedirectManager>();
 builder.Services.AddScoped<AuthenticationStateProvider, IdentityRevalidatingAuthenticationStateProvider>();
 builder.Services.AddAuthentication(o => { … }).AddIdentityCookies();
 
-builder.Services.AddNextStepCore(connectionString);
-builder.Services.AddNextStepIdentity();
-builder.Services.AddNextStepInfrastructure(builder.Configuration);
-builder.Services.AddNextStepRateLimiter(builder.Configuration);
-builder.Services.AddNextStepHangfire(connectionString);
-builder.Services.AddNextStepEmail(builder.Configuration);
-builder.Services.AddNextStepPayments();
+builder.Services.AddLogopediaCore(connectionString);
+builder.Services.AddLogopediaIdentity();
+builder.Services.AddLogopediaInfrastructure(builder.Configuration);
+builder.Services.AddLogopediaRateLimiter(builder.Configuration);
+builder.Services.AddLogopediaHangfire(connectionString);
+builder.Services.AddLogopediaEmail(builder.Configuration);
+builder.Services.AddLogopediaPayments();
 builder.Services.AddMudServices(…);
 
 // Web-only / brand-only registrations (np. specyficzny seeder, brand recommender)
 builder.Services.AddScoped<IFootballSeasonPlanner, FootballSeasonPlanner>();
 ```
 
-Jakikolwiek `services.AddScoped<IXyzService, XyzService>()` pochodzący z `NextStep.Infrastructure` poza extension method = wskazówka, że metoda extension powinna być uzupełniona, nie `Program.cs`.
+Jakikolwiek `services.AddScoped<IXyzService, XyzService>()` pochodzący z `Logopedia.Infrastructure` poza extension method = wskazówka, że metoda extension powinna być uzupełniona, nie `Program.cs`.
 
 ### Forbidden patterns
 
 | Wzorzec | Dlaczego źle |
 |---------|--------------|
-| Klasa w `NextStep.Core` używa `Microsoft.AspNetCore.Mvc.Controller` lub `Microsoft.AspNetCore.Components.ComponentBase` | Core jest domain-only, bez UI i bez HTTP |
-| `NextStep.Infrastructure` referuje `NextStep.Web` | Cykl — Web używa Infrastructure, nie odwrotnie |
-| `.razor` plik w `NextStep.Core` lub `NextStep.Infrastructure` | UI należy do `NextStep.Shared.UI` lub `NextStep.Web` |
-| Rejestracja `AddScoped<I…, …>()` dla serwisu platformowego w `NextStep.Web/Program.cs` | Powinna być w `AddNextStepInfrastructure` extension method |
-| Brand-specific copy / route hardcoded w `NextStep.Shared.UI` | Łamie reużywalność — drugi konsument dostanie cudze marketingowe teksty |
-| Brand-specific encja (np. `FootballMatch`) w `NextStep.Core` | Core trzyma tylko encje generyczne (Product/Article/Order/…); brand entities idą do `NextStep.Web/Data/Entities/` |
-| `using DocumentShop.*` w nowym pliku | Wszystkie nowe pliki używają namespace'ów `NextStep.*` |
+| Klasa w `Logopedia.Core` używa `Microsoft.AspNetCore.Mvc.Controller` lub `Microsoft.AspNetCore.Components.ComponentBase` | Core jest domain-only, bez UI i bez HTTP |
+| `Logopedia.Infrastructure` referuje `Logopedia.Web` | Cykl — Web używa Infrastructure, nie odwrotnie |
+| `.razor` plik w `Logopedia.Core` lub `Logopedia.Infrastructure` | UI należy do `Logopedia.Shared.UI` lub `Logopedia.Web` |
+| Rejestracja `AddScoped<I…, …>()` dla serwisu platformowego w `Logopedia.Web/Program.cs` | Powinna być w `AddLogopediaInfrastructure` extension method |
+| Brand-specific copy / route hardcoded w `Logopedia.Shared.UI` | Łamie reużywalność — drugi konsument dostanie cudze marketingowe teksty |
+| Brand-specific encja (np. `FootballMatch`) w `Logopedia.Core` | Core trzyma tylko encje generyczne (Product/Article/Order/…); brand entities idą do `Logopedia.Web/Data/Entities/` |
+| `using DocumentShop.*` w nowym pliku | Wszystkie nowe pliki używają namespace'ów `Logopedia.*` |
 
 ### Brand-extension w konsumencie
 
-Jeśli konkretny konsument NextStep potrzebuje dodatkowej encji (np. `FootballMatch` tylko w jednym projekcie):
+Jeśli konkretny konsument Logopedia potrzebuje dodatkowej encji (np. `FootballMatch` tylko w jednym projekcie):
 
-1. Encja → `NextStep.Web/Data/Entities/FootballMatch.cs` (namespace `NextStep.Web.Data.Entities`)
-2. Konfiguracja w `OnModelCreating` → `NextStep.Web/Data/ConsumerModelConfiguration.cs` + wywołanie w extension method `OnConsumerModelCreating(builder)` zarejestrowanym przez consumer's `ApplicationDbContext` override (lub partial class)
-3. Migracje konsumenta są dodawane do `NextStep.Web/Data/Migrations/` (osobno od platformowych) — wymaga osobnego `DbContext` lub second migrations assembly: `options.UseNpgsql(cs, b => b.MigrationsAssembly("NextStep.Web"))`
-4. Serwis konsumenta → `NextStep.Web/Services/FootballSeasonService.cs` + rejestracja w `Program.cs` (nie w extension method bibliotek)
+1. Encja → `Logopedia.Web/Data/Entities/FootballMatch.cs` (namespace `Logopedia.Web.Data.Entities`)
+2. Konfiguracja w `OnModelCreating` → `Logopedia.Web/Data/ConsumerModelConfiguration.cs` + wywołanie w extension method `OnConsumerModelCreating(builder)` zarejestrowanym przez consumer's `ApplicationDbContext` override (lub partial class)
+3. Migracje konsumenta są dodawane do `Logopedia.Web/Data/Migrations/` (osobno od platformowych) — wymaga osobnego `DbContext` lub second migrations assembly: `options.UseNpgsql(cs, b => b.MigrationsAssembly("Logopedia.Web"))`
+4. Serwis konsumenta → `Logopedia.Web/Services/FootballSeasonService.cs` + rejestracja w `Program.cs` (nie w extension method bibliotek)
 
 ---
 
@@ -400,7 +400,7 @@ All user-facing actions and data access are encapsulated in dedicated service cl
 - `PayUService` — PayU API calls and webhook verification (already exists)
 - `EmailService` — email sending (already exists)
 
-New platform domains get a corresponding `<Domain>Service.cs` in `NextStep.Infrastructure/Services/`. Brand-specific domains (rare — most things belong in the platform) live in `NextStep.Web/Services/`.
+New platform domains get a corresponding `<Domain>Service.cs` in `Logopedia.Infrastructure/Services/`. Brand-specific domains (rare — most things belong in the platform) live in `Logopedia.Web/Services/`.
 
 Services are registered in `Program.cs` and injected via `[Inject]` in the code-behind.
 
@@ -408,7 +408,7 @@ Services are registered in `Program.cs` and injected via `[Inject]` in the code-
 
 **All service methods must return `Result<T>` (success with value) or `Result` (success only), never throw exceptions or return null for errors.**
 
-Use the `Result` types defined in `NextStep.Core/Common/Result.cs`:
+Use the `Result` types defined in `Logopedia.Core/Common/Result.cs`:
 
 ```csharp
 // Success with value
@@ -530,7 +530,7 @@ Rules:
 Create a `TestDbContextFactory` helper so unit tests can pass a factory instead of a bare context:
 
 ```csharp
-// NextStep.Tests/Helpers/TestDbContextFactory.cs
+// Logopedia.Tests/Helpers/TestDbContextFactory.cs
 public sealed class TestDbContextFactory(DbContextOptions<ApplicationDbContext> options)
     : IDbContextFactory<ApplicationDbContext>
 {
@@ -591,13 +591,13 @@ Polish names are not permitted in newly created files — even when the UI text 
 
 ## Build hygiene — zero warnings
 
-**`dotnet build NextStep.sln` must finish with `Ostrzeżenia: 0` / `Warnings: 0`.** Warnings are not informational — each one tracked here was an actual bug (broken API, security advisory, or dead markup). When CI surfaces a new warning, fix it before merging; do not silence it with `<NoWarn>` unless the rule is genuinely inapplicable.
+**`dotnet build Logopedia.sln` must finish with `Ostrzeżenia: 0` / `Warnings: 0`.** Warnings are not informational — each one tracked here was an actual bug (broken API, security advisory, or dead markup). When CI surfaces a new warning, fix it before merging; do not silence it with `<NoWarn>` unless the rule is genuinely inapplicable.
 
 Patterns that have bitten the build before and the recipes that prevent them:
 
 | Warning | Trigger | Fix recipe |
 |---------|---------|------------|
-| **NU1903** | Transitive dependency pulls in `Newtonsoft.Json` < 13.0.1 (Hangfire 1.8.x and Markdig 1.1.3 both bring in 11.0.1) | Pin a direct `<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />` in `NextStep.Infrastructure.csproj`. NuGet's "highest version wins" rule then overrides the transitive 11.0.1 across the whole graph. |
+| **NU1903** | Transitive dependency pulls in `Newtonsoft.Json` < 13.0.1 (Hangfire 1.8.x and Markdig 1.1.3 both bring in 11.0.1) | Pin a direct `<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />` in `Logopedia.Infrastructure.csproj`. NuGet's "highest version wins" rule then overrides the transitive 11.0.1 across the whole graph. |
 | **BL0008** | `[SupplyParameterFromForm] Input { get; set; } = new();` with inline `= new()` initializer | Replace the initializer with `= null!;` and add `Input ??= new();` in `OnInitialized`. See §SSR forms. |
 | **MUD0002** | Unknown attribute on a MudBlazor component (`Slot`, `Title`, `Direction`, `AlignItems` on `MudGrid`, etc.) | Look up the real v9 API in §"MudBlazor 9 component API — parameter pitfalls" before adding the attribute. The analyzer message ("Illegal Attribute X on Y") names the exact offender — fix it, don't suppress. |
 
@@ -629,4 +629,4 @@ Patterns that have bitten the build before and the recipes that prevent them:
 - [ ] Use `mud-width-full` / `mud-height-full` on MudBlazor components, not `w-100` / `h-100` (the Bootstrap-style classes don't exist in MudBlazor 9.4.0)
 - [ ] No `Slot="..."`, `Direction="..."`, `Title="..."` on MudBlazor components, no `AlignItems="..."` on `MudGrid` — see §"MudBlazor 9 component API — parameter pitfalls"
 - [ ] Custom `MudFileUpload` trigger uses `<CustomContent>` + `context.OpenFilePickerAsync()`, not the legacy `Slot="Trigger"` pattern
-- [ ] `dotnet build NextStep.sln` reports `Ostrzeżenia: 0` / `Warnings: 0`
+- [ ] `dotnet build Logopedia.sln` reports `Ostrzeżenia: 0` / `Warnings: 0`

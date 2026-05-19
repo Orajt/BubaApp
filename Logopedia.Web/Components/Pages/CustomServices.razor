@@ -1,0 +1,88 @@
+@page "/uslugi-na-miare"
+
+<PageTitle>Usługi na miarę — Logopedia</PageTitle>
+
+<!-- HERO -->
+<section style="background:#1A2030; padding:80px 0 64px;">
+    <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+        <div style="max-width:580px;">
+            <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:700; letter-spacing:2px;">
+                NEXTSTEP · OFERTA
+            </MudText>
+            <div style="display:flex; align-items:center; gap:20px; margin-top:16px; margin-bottom:24px;">
+                <div style="background:#8CC800; border-radius:50%; width:72px; height:72px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <MudIcon Icon="@Icons.Material.Filled.Handshake" Style="color:#1A2030; font-size:2.5rem;" />
+                </div>
+                <MudText Typo="Typo.h1"
+                         Style="color:white; font-weight:800; line-height:1.1; font-size:clamp(2rem,4.5vw,3rem);">
+                    USŁUGI NA MIARĘ
+                </MudText>
+            </div>
+            <MudText Typo="Typo.h5"
+                     Style="color:rgba(255,255,255,0.85); font-weight:400; max-width:520px; margin-bottom:32px;">
+                Indywidualne wsparcie dla klubów i trenerów. Skontaktuj się z nami, aby omówić szczegóły.
+            </MudText>
+            <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                <MudButton Variant="Variant.Filled"
+                           Style="background:#8CC800; color:#1A2030; font-weight:700; font-size:.95rem; padding:12px 28px;"
+                           Size="Size.Large"
+                           Href="/kontakt"
+                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                    SKONTAKTUJ SIĘ
+                </MudButton>
+                <MudButton Variant="Variant.Outlined"
+                           Style="border-color:white; color:white; font-weight:700; padding:12px 28px;"
+                           Size="Size.Large"
+                           Href="/uslugi">
+                    WSZYSTKIE USŁUGI
+                </MudButton>
+            </div>
+        </div>
+    </MudContainer>
+</section>
+
+<!-- ZAPOWIEDŹ -->
+<section class="ds-section" style="background:#FFFFFF;">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <MudText Typo="Typo.h2" Style="color:#1A2030; font-weight:800; margin-bottom:24px;">
+            JAK MOŻEMY POMÓC?
+        </MudText>
+        <MudGrid Spacing="4">
+            <MudItem xs="12" sm="6" md="4">
+                <div style="display:flex; align-items:flex-start; gap:16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Draw" Style="color:#8CC800; flex-shrink:0; font-size:2rem;" />
+                    <div>
+                        <MudText Typo="Typo.h6" Style="font-weight:800; color:#1A2030;">Indywidualny plan treningowy</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">
+                            Opracujemy cykl treningów dopasowany do celu i specyfiki Twojego zespołu.
+                        </MudText>
+                    </div>
+                </div>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="4">
+                <div style="display:flex; align-items:flex-start; gap:16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Groups" Style="color:#8CC800; flex-shrink:0; font-size:2rem;" />
+                    <div>
+                        <MudText Typo="Typo.h6" Style="font-weight:800; color:#1A2030;">Szkolenia dla trenerów</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">
+                            Warsztaty i seminaria dla kadry szkoleniowej — metodyka, taktyka, praca z grupą.
+                        </MudText>
+                    </div>
+                </div>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="4">
+                <div style="display:flex; align-items:flex-start; gap:16px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Handshake" Style="color:#8CC800; flex-shrink:0; font-size:2rem;" />
+                    <div>
+                        <MudText Typo="Typo.h6" Style="font-weight:800; color:#1A2030;">Wsparcie dla klubów</MudText>
+                        <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">
+                            Konsultacje organizacyjne, budowanie akademii, długofalowa współpraca.
+                        </MudText>
+                    </div>
+                </div>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</section>
+
+<FeaturedPlans />

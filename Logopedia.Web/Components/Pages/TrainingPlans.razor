@@ -1,0 +1,133 @@
+@page "/konspekty-treningowe"
+
+<PageTitle>Konspekty Treningowe — Logopedia</PageTitle>
+
+<!-- HERO -->
+<section class="kt-hero">
+    <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+        <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:700; letter-spacing:2px;">
+            TRENUJ Z GŁOWĄ · DKS DOBRE MIASTO
+        </MudText>
+        <MudText Typo="Typo.h1"
+                 Style="color:white; font-weight:800; line-height:1.1; margin-top:8px; font-size:clamp(2rem,4.5vw,3rem);">
+            KONSPEKTY TRENINGOWE,<br />
+            KTÓRE <span style="color:#8CC800;">DZIAŁAJĄ</span>
+        </MudText>
+        <MudText Typo="Typo.h5"
+                 Style="color:rgba(255,255,255,0.85); margin:24px 0 32px; font-weight:400; max-width:560px;">
+            Gotowe scenariusze treningów budowane przez lata pracy z dziećmi i młodzieżą
+            w akademii DKS Dobre Miasto — tam, gdzie zawodnicy regularnie sięgają po
+            tytuły na ogólnopolskich turniejach.
+        </MudText>
+        <div style="display:flex; gap:16px; flex-wrap:wrap;">
+            <MudButton Variant="Variant.Filled"
+                       Style="background:#8CC800; color:#1A2030; font-weight:700; font-size:.95rem; padding:12px 28px;"
+                       Size="Size.Large"
+                       Href="/oferta"
+                       EndIcon="@Icons.Material.Filled.ArrowForward">
+                PRZEGLĄDAJ KONSPEKTY
+            </MudButton>
+            <MudButton Variant="Variant.Outlined"
+                       Style="border-color:white; color:white; font-weight:700; padding:12px 28px;"
+                       Size="Size.Large"
+                       Href="/o-nas">
+                O NAS
+            </MudButton>
+        </div>
+    </MudContainer>
+</section>
+
+<!-- OSIĄGNIĘCIA -->
+<section class="ds-section" style="background:#FFFFFF;">
+    <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+        <MudGrid Spacing="4" Justify="Justify.Center">
+            <MudItem xs="6" md="3">
+                <div class="kt-stat-tile">
+                    <MudText Typo="Typo.h2" Style="color:#8CC800; font-weight:800;">150+</MudText>
+                    <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">konspektów w ofercie</MudText>
+                </div>
+            </MudItem>
+            <MudItem xs="6" md="3">
+                <div class="kt-stat-tile">
+                    <MudText Typo="Typo.h2" Style="color:#8CC800; font-weight:800;">8 lat</MudText>
+                    <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">doświadczenia trenerskiego</MudText>
+                </div>
+            </MudItem>
+            <MudItem xs="6" md="3">
+                <div class="kt-stat-tile">
+                    <MudText Typo="Typo.h2" Style="color:#8CC800; font-weight:800;">12</MudText>
+                    <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">tytułów na turniejach ogólnopolskich</MudText>
+                </div>
+            </MudItem>
+            <MudItem xs="6" md="3">
+                <div class="kt-stat-tile">
+                    <MudText Typo="Typo.h2" Style="color:#8CC800; font-weight:800;">500+</MudText>
+                    <MudText Typo="Typo.body2" Style="color:#555870; margin-top:4px;">zadowolonych trenerów</MudText>
+                </div>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="ds-section" style="background:#F4F6FA;">
+    <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+        <MudText Typo="Typo.h2" Style="color:#1A2030; font-weight:800; margin-bottom:40px;">
+            DLACZEGO NASZE KONSPEKTY?
+        </MudText>
+        <MudGrid Spacing="6">
+            <MudItem xs="12" md="6">
+                <MudText Typo="Typo.body1" Style="color:#1A2030; line-height:1.75;">
+                    Od ponad ośmiu lat pracuję z dziećmi i młodzieżą w akademii piłkarskiej
+                    <strong>DKS Dobre Miasto</strong> — prowadząc grupy od kategorii U7 aż po U15.
+                    W tym czasie wypracowałem system szkolenia oparty na krokowym budowaniu
+                    techniki indywidualnej, rozwijaniu myślenia taktycznego i świadomym
+                    dozowaniu obciążeń motorycznych odpowiednio do etapu rozwoju zawodnika.
+                </MudText>
+                <MudText Typo="Typo.body1" Class="mt-4" Style="color:#1A2030; line-height:1.75;">
+                    Efekty mówią same za siebie. Moi podopieczni zdobywali tytuły i wyróżnienia na
+                    prestiżowych ogólnopolskich turniejach, m.in.:
+                    <strong>Turnieju o Puchar Jesieni w Olsztynie</strong>,
+                    <strong>Halowym Turnieju Niepodległości</strong> oraz
+                    <strong>Mazovia Cup</strong>.
+                    Każdy konspekt w naszej ofercie to sprawdzony scenariusz — nie teoria z podręcznika,
+                    lecz plan, który zadziałał na boisku.
+                </MudText>
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <div style="display:flex; flex-direction:column; gap:16px;">
+                    @foreach (var usp in Usps)
+                    {
+                        <div style="display:flex; align-items:flex-start; gap:12px;">
+                            <MudIcon Icon="@Icons.Material.Filled.CheckCircle"
+                                     Style="color:#8CC800; flex-shrink:0; margin-top:2px;" />
+                            <MudText Typo="Typo.body1" Style="color:#1A2030;">@usp</MudText>
+                        </div>
+                    }
+                </div>
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</section>
+
+<FeaturedPlans />
+
+<!-- CTA -->
+<section class="kt-cta">
+    <MudContainer MaxWidth="MaxWidth.Large" Class="text-center">
+        <MudText Typo="Typo.h2" Style="color:white; font-weight:800; margin-bottom:16px;">
+            ZACZNIJ TRENOWAĆ Z GŁOWĄ
+        </MudText>
+        <MudText Typo="Typo.body1" Style="color:rgba(255,255,255,0.8); max-width:520px; margin:0 auto 32px;">
+            Wybierz konspekty dopasowane do kategorii wiekowej i celu Twojego zespołu.
+            Pobierz, wydrukuj i wyjdź na boisko gotowy.
+        </MudText>
+        <MudButton Variant="Variant.Filled"
+                   Style="background:#8CC800; color:#1A2030; font-weight:700; font-size:1rem; padding:14px 36px;"
+                   Size="Size.Large"
+                   Href="/oferta"
+                   EndIcon="@Icons.Material.Filled.ArrowForward">
+            PRZEGLĄDAJ OFERTĘ
+        </MudButton>
+    </MudContainer>
+</section>

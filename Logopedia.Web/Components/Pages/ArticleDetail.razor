@@ -1,0 +1,103 @@
+@page "/blog/{Slug}"
+
+<PageTitle>@(Article?.Title ?? "Artykuł") — Logopedia</PageTitle>
+
+@if (Article is not null)
+{
+    <HeadContent>
+        <meta name="description" content="@MetaDescription" />
+    </HeadContent>
+}
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="py-8">
+    @if (NotFound)
+    {
+        <MudAlert Severity="Severity.Warning" Class="mb-4">
+            Artykuł nie istnieje lub nie jest jeszcze opublikowany.
+        </MudAlert>
+        <MudButton Variant="Variant.Text"
+                   Style="color:#8CC800; font-weight:700;"
+                   StartIcon="@Icons.Material.Filled.ArrowBack"
+                   Href="/blog">
+            Wróć do bloga
+        </MudButton>
+    }
+    else if (Article is not null)
+    {
+        @if (IsPreviewMode)
+        {
+            <MudAlert Severity="Severity.Warning" Class="mb-4">
+                Tryb podglądu — artykuł nie jest opublikowany.
+            </MudAlert>
+        }
+
+        <AuthorizeView Roles="Admin">
+            <MudButton Variant="Variant.Outlined"
+                       StartIcon="@Icons.Material.Filled.Edit"
+                       Style="color:#8CC800; border-color:#8CC800; font-weight:700;"
+                       Href="@($"/admin/article/edit/{Article!.Id}")"
+                       Class="mb-4">
+                Edytuj artykuł
+            </MudButton>
+        </AuthorizeView>
+
+        <MudText Typo="Typo.h1" Style="font-size: 2.25rem; font-weight: 800; color: #1A2030; line-height: 1.2;" Class="mb-4">
+            @Article.Title
+        </MudText>
+
+        @if (!string.IsNullOrWhiteSpace(Article.Excerpt))
+        {
+            <p class="article-lead">@Article.Excerpt</p>
+        }
+
+        @if (!string.IsNullOrEmpty(Article.ThumbnailMdUrl))
+        {
+            <img src="@Article.ThumbnailMdUrl" alt="@Article.Title" class="article-cover-image" />
+            @if (!string.IsNullOrWhiteSpace(Article.CoverImageCaption))
+            {
+                <p class="article-cover-caption">@Article.CoverImageCaption</p>
+            }
+        }
+
+        <MudText Typo="Typo.caption" Class="mb-4 d-block" Style="color:#555870;">
+            @Article.PublishedAt.ToString("d MMMM yyyy", PlCulture)
+            &nbsp;·&nbsp; @Article.ViewCount wyświetleń
+        </MudText>
+        <MudDivider Class="mb-6" />
+        <div class="article-content">
+            @((MarkupString)Article.Content)
+        </div>
+        <MudDivider Class="mt-8 mb-4" />
+        <MudButton Variant="Variant.Text"
+                   Style="color:#8CC800; font-weight:700;"
+                   StartIcon="@Icons.Material.Filled.ArrowBack"
+                   Href="/blog">
+            Wróć do bloga
+        </MudButton>
+
+        <ArticleComments ArticleId="@Article.Id" />
+
+        @if (RelatedArticles.Count > 0)
+        {
+            <section class="article-related mt-12">
+                <MudText Typo="Typo.h2" Style="font-size: 1.75rem; font-weight: 700; color: #1A2030;" Class="mb-4">
+                    Może Cię zainteresować
+                </MudText>
+                <MudDivider Class="mb-6" />
+                <MudGrid>
+                    @foreach (var related in RelatedArticles)
+                    {
+                        <MudItem xs="12" sm="6" md="3">
+                            <ArticleItem Slug="@related.Slug"
+                                         Title="@related.Title"
+                                         Excerpt="@(related.Excerpt ?? string.Empty)"
+                                         ImageUrl="@related.ThumbnailSmUrl"
+                                         Date="@related.PublishedAt.ToString("d MMMM yyyy", PlCulture)"
+                                         Category="@related.ArticleCategory?.Name" />
+                        </MudItem>
+                    }
+                </MudGrid>
+            </section>
+        }
+    }
+</MudContainer>

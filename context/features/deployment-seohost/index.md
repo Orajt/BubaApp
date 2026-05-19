@@ -1,7 +1,7 @@
 # Deployment SEOHOST.pl — Production Go-Live (PL data center)
 
 ## Overview
-Wdrożenie aplikacji NextStep (`NextStep.Web`) na polskim VPS w SEOHOST.pl (KVM, x86_64, plan **2C_4G_50GB** za 80 PLN net/mies. — Tier 3 DC w Polsce) wraz z self-hostowanym PostgreSQL 17, Nginx + Let's Encrypt, manualnym pipelinem deploy oraz monitoringiem zewnętrznym. Spec to alternatywa dla [hetzner-deployment](../hetzner-deployment/index.md) — wybierana, gdy priorytetem jest polska lokalizacja (latencja PL ≈ 5–15 ms, RODO bez transferu poza PL, faktura PL VAT, polskie wsparcie, anty-DDoS w cenie). Część zmian w kodzie (auto-migracja EF, ForwardedHeaders, `appsettings.Production.json`) jest współdzielona z hetzner-deployment — w tym specu **tylko weryfikujemy**, że są zastosowane.
+Wdrożenie aplikacji Logopedia (`Logopedia.Web`) na polskim VPS w SEOHOST.pl (KVM, x86_64, plan **2C_4G_50GB** za 80 PLN net/mies. — Tier 3 DC w Polsce) wraz z self-hostowanym PostgreSQL 17, Nginx + Let's Encrypt, manualnym pipelinem deploy oraz monitoringiem zewnętrznym. Spec to alternatywa dla [hetzner-deployment](../hetzner-deployment/index.md) — wybierana, gdy priorytetem jest polska lokalizacja (latencja PL ≈ 5–15 ms, RODO bez transferu poza PL, faktura PL VAT, polskie wsparcie, anty-DDoS w cenie). Część zmian w kodzie (auto-migracja EF, ForwardedHeaders, `appsettings.Production.json`) jest współdzielona z hetzner-deployment — w tym specu **tylko weryfikujemy**, że są zastosowane.
 
 ## Goals
 - [ ] Konta i sekrety: SEOHOST.pl (z aktywnym VPS), Cloudflare, OVH (lub w SEOHOST) domena `.pl`, Gmail App Password, PayU sandbox + produkcja — wszystko w password managerze
@@ -57,7 +57,7 @@ Plus jednorazowo/rocznie:
 - **Współdzielenie kodu**: `Program.cs`, `appsettings.Production.json`, `deploy/`, systemd unit — większość pochodzi z hetzner-deployment, dla SEOHOST powstaje **drugi wariant skryptu deploy** (`deploy-seohost.sh`) i osobny env file
 
 ### Punkty integracyjne wymagające uwagi
-- **SMTP outbound port 587** — MUSI być potwierdzony z SEOHOST.pl supportem **przed zamówieniem VPS**; jeśli filtrowany, zamiana `SmtpEmailSender` na HTTPS-API provider (Mailgun/Brevo/Resend) — wymaga nowego adaptera w `NextStep.Infrastructure/Services/Email/`
+- **SMTP outbound port 587** — MUSI być potwierdzony z SEOHOST.pl supportem **przed zamówieniem VPS**; jeśli filtrowany, zamiana `SmtpEmailSender` na HTTPS-API provider (Mailgun/Brevo/Resend) — wymaga nowego adaptera w `Logopedia.Infrastructure/Services/Email/`
 - **PayU webhook** (`POST /api/payu/notify`) — musi być publicznie dostępny przez HTTPS i odpowiadać 200; sprawdzić, czy SEOHOST anty-DDoS nie blokuje IP PayU (przed produkcją: whitelistowanie IP serwerów PayU w UFW/anty-DDoS)
 - **DownloadController** (`GET /download/{token}`) — pliki poza wwwroot, dostarczane przez controller; Nginx vhost nie może mieć `try_files` na ścieżkę `/download/`
 - **Forwarded headers** — Blazor + Identity wymagają znajomości oryginalnego scheme (HTTPS) zza Nginx; `UseForwardedHeaders` musi być przed `UseAuthentication` (już skonfigurowane w hetzner-deployment — tylko weryfikacja)
@@ -72,5 +72,5 @@ Plus jednorazowo/rocznie:
 - [ ] All Goals met
 - [ ] Follows coding-standards-quick.md (zmiany w kodzie n/d — większość pracy to ops; ewentualny nowy adapter SMTP, jeśli port 587 zablokowany, zgodny ze standardem `IEmailService`)
 - [ ] Follows ui-instructions-quick.md (n/d — brak zmian UI)
-- [ ] xUnit tests pass (jeśli powstanie nowy email-adapter → wymagany test w `NextStep.Tests/Services/Email/`)
+- [ ] xUnit tests pass (jeśli powstanie nowy email-adapter → wymagany test w `Logopedia.Tests/Services/Email/`)
 - [ ] Smoke-test produkcyjny na SEOHOST.pl zaliczony 100% (część 07)

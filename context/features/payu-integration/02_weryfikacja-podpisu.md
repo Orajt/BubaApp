@@ -4,11 +4,11 @@
 Wyodrębnić w osobnym serwisie logikę weryfikacji podpisu z nagłówka `OpenPayu-Signature` (algorithm=MD5). Robimy to przed implementacją `PayUPaymentService` i przed modyfikacją kontrolera, żeby logika kryptograficzna była testowalna w izolacji (pure function) i odseparowana od HTTP/JSON.
 
 ## Files
-- `NextStep.Infrastructure/Services/Payments/IPayUSignatureVerifier.cs` — create — interfejs z metodą `bool Verify(string rawBody, string? openPayuSignatureHeader)`
-- `NextStep.Infrastructure/Services/Payments/PayUSignatureVerifier.cs` — create — implementacja: parsowanie nagłówka, obliczenie MD5(rawBody + SecondKey), porównanie czasowo-stałe
+- `Logopedia.Infrastructure/Services/Payments/IPayUSignatureVerifier.cs` — create — interfejs z metodą `bool Verify(string rawBody, string? openPayuSignatureHeader)`
+- `Logopedia.Infrastructure/Services/Payments/PayUSignatureVerifier.cs` — create — implementacja: parsowanie nagłówka, obliczenie MD5(rawBody + SecondKey), porównanie czasowo-stałe
 
 ## Checklist
-- [ ] Utwórz `IPayUSignatureVerifier` w `NextStep.Infrastructure.Services.Payments` — pojedyncza metoda `bool Verify(string rawBody, string? openPayuSignatureHeader)` (synchroniczna, bez `Result<T>` — to czysta walidacja, nie operacja domenowa)
+- [ ] Utwórz `IPayUSignatureVerifier` w `Logopedia.Infrastructure.Services.Payments` — pojedyncza metoda `bool Verify(string rawBody, string? openPayuSignatureHeader)` (synchroniczna, bez `Result<T>` — to czysta walidacja, nie operacja domenowa)
 - [ ] Utwórz `PayUSignatureVerifier` z konstruktorem przyjmującym `IOptions<PayUOptions>` — sekret czytany z `_options.Value.SecondKey`
 - [ ] W `Verify(...)`: gdy `rawBody` jest pusty lub `openPayuSignatureHeader` jest null/empty → `false`
 - [ ] Parsowanie nagłówka: format `sender=checkout;signature=<hash>;algorithm=MD5;content=DOCUMENT` — rozbij po `;` i `=`, znajdź pary `signature` i `algorithm`. Gdy `algorithm != "MD5"` → `false`
@@ -19,4 +19,4 @@ Wyodrębnić w osobnym serwisie logikę weryfikacji podpisu z nagłówka `OpenPa
 - [ ] Brak nowych zależności NuGet — `System.Security.Cryptography` jest częścią BCL
 
 ## Compliance
-Coding standards §External dependencies behind interfaces (dostęp do operacji kryptograficznej przez interfejs `IPayUSignatureVerifier`) · §Service Layer (klasa w `Services/Payments/`, namespace `NextStep.Infrastructure.Services.Payments`)
+Coding standards §External dependencies behind interfaces (dostęp do operacji kryptograficznej przez interfejs `IPayUSignatureVerifier`) · §Service Layer (klasa w `Services/Payments/`, namespace `Logopedia.Infrastructure.Services.Payments`)

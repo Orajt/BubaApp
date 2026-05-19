@@ -28,7 +28,7 @@ Admin otrzymuje w panelu nowy kafelek "Zamówienia" prowadzący do listy zamówi
 - `Suma` zamówienia liczona w pamięci jako `OrderItems.Sum(oi => oi.UnitPrice * oi.Quantity)`.
 - Brak zmian w schemacie bazy — feature wyłącznie odczytuje istniejące dane.
 - Brak integracji z PayU / e-mail / file delivery (poza odczytem `FileAccessToken.ExpiresAt`/`UsedAt`).
-- Routing: nowe strony to `.razor` z `@page "/admin/orders"` i `@page "/admin/orders/{id:int}"`, w `NextStep.Shared.UI/Components/Admin/Pages/`. Router w `NextStep.Web/Components/Routes.razor` już ma `AdditionalAssemblies` wskazujące na `NextStep.Shared.UI` (zgodnie ze standardami) — żadna dodatkowa konfiguracja nie jest potrzebna.
+- Routing: nowe strony to `.razor` z `@page "/admin/orders"` i `@page "/admin/orders/{id:int}"`, w `Logopedia.Shared.UI/Components/Admin/Pages/`. Router w `Logopedia.Web/Components/Routes.razor` już ma `AdditionalAssemblies` wskazujące na `Logopedia.Shared.UI` (zgodnie ze standardami) — żadna dodatkowa konfiguracja nie jest potrzebna.
 - Autoryzacja: panel `/admin/*` ma już zabezpieczenia (rolą `Admin`), egzekwowane przez `<AdminProviders/>` na każdej stronie admin.
 
 ## Acceptance

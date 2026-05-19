@@ -7,7 +7,7 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/NextStep.Web",
+                "${workspaceFolder}/Logopedia.Web",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary"
             ],
@@ -20,7 +20,7 @@
             "args": [
                 "watch",
                 "--project",
-                "${workspaceFolder}/NextStep.Web"
+                "${workspaceFolder}/Logopedia.Web"
             ],
             "problemMatcher": "$msCompile",
             "isBackground": true

@@ -16,7 +16,7 @@ Wdrażamy realną integrację z PayU REST API v2.1 jako drugą implementację `I
 - [01 — Konfiguracja i opcje](01_konfiguracja-i-opcje.md) — `PayUOptions`, `PaymentsOptions` (z enum providera), sekcje `appsettings.json` + `appsettings.local.json`
 - [02 — Weryfikacja podpisu MD5](02_weryfikacja-podpisu.md) — `IPayUSignatureVerifier` + `PayUSignatureVerifier` (MD5 hex, parsowanie nagłówka)
 - [03 — `PayUPaymentService`](03_serwis-payu.md) — OAuth, `POST /api/v2_1/orders`, mapowanie statusów, `HttpClient` z `AllowAutoRedirect = false`
-- [04 — DI: przełącznik providera](04_di-przelacznik-providera.md) — modyfikacja `AddNextStepPayments(IConfiguration)` — czyta `Payments:Provider` i rejestruje Mock albo PayU
+- [04 — DI: przełącznik providera](04_di-przelacznik-providera.md) — modyfikacja `AddLogopediaPayments(IConfiguration)` — czyta `Payments:Provider` i rejestruje Mock albo PayU
 - [05 — Webhook z weryfikacją podpisu](05_kontroler-webhook.md) — modyfikacja `PaymentController.Notify` — raw body + weryfikacja podpisu + deserializacja PayU DTO + istniejący flow `Mark*Async`
 - [06 — Testy](06_testy.md) — xUnit dla `PayUSignatureVerifier`, `PayUPaymentService` (mock `HttpMessageHandler`), test rejestracji DI
 

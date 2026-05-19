@@ -56,7 +56,7 @@ Zainstalować na utwardzonym VPS wszystkie zależności środowiskowe: PostgreSQ
   sudo apt install -y aspnetcore-runtime-10.0
   dotnet --info     # zweryfikuj że runtime 10.0.x jest widoczny
   ```
-  **Uwaga**: instalujemy `aspnetcore-runtime`, nie `dotnet-sdk` (build odbywa się lokalnie, na serwerze tylko `dotnet NextStep.Web.dll`)
+  **Uwaga**: instalujemy `aspnetcore-runtime`, nie `dotnet-sdk` (build odbywa się lokalnie, na serwerze tylko `dotnet Logopedia.Web.dll`)
 - [ ] **Nginx + certbot**:
   ```bash
   sudo apt install -y nginx python3-certbot-nginx

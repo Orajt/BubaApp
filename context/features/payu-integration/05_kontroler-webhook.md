@@ -4,7 +4,7 @@
 Zmodyfikować `PaymentController.Notify(...)` żeby (1) czytał surowy body request-a (nie przez `[FromBody]`), (2) weryfikował podpis MD5 z `OpenPayu-Signature` przez `IPayUSignatureVerifier` z part 02, (3) deserializował body PayU (envelope `{ "order": { "orderId", "extOrderId", "status" } }`) i wołał istniejący flow `MarkCompletedAsync`/`MarkCancelledAsync`. Endpoint `MockConfirm` zostaje bez zmian (działa tylko dla `Provider = "Mock"`). Zawsze odpowiadamy HTTP 200 — PayU wymaga tego, inaczej ponawia notyfikacje.
 
 ## Files
-- `NextStep.Infrastructure/Controllers/PaymentController.cs` — modify — `Notify` z surowym body + signature verify + PayU envelope DTO
+- `Logopedia.Infrastructure/Controllers/PaymentController.cs` — modify — `Notify` z surowym body + signature verify + PayU envelope DTO
 
 ## Checklist
 - [ ] Wstrzyknij `IPayUSignatureVerifier` do `PaymentController` (dodaj parametr konstruktora i pole)
@@ -28,4 +28,4 @@ Zmodyfikować `PaymentController.Notify(...)` żeby (1) czytał surowy body requ
 - [ ] Nie zmieniaj `[Route("")]` ani `[HttpPost("api/payment/notify")]` — adres URL endpointa pozostaje stabilny (był już zarejestrowany w panelu PayU jako `NotifyUrl`)
 
 ## Compliance
-Coding standards §Controllers z `NextStep.Infrastructure` (kontroler żyje w `NextStep.Infrastructure.Controllers`, wymaga `AddApplicationPart` w `Program.cs` — już istniejące) · §External dependencies behind interfaces (kryptografia przez `IPayUSignatureVerifier`)
+Coding standards §Controllers z `Logopedia.Infrastructure` (kontroler żyje w `Logopedia.Infrastructure.Controllers`, wymaga `AddApplicationPart` w `Program.cs` — już istniejące) · §External dependencies behind interfaces (kryptografia przez `IPayUSignatureVerifier`)

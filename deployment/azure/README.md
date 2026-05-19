@@ -1,6 +1,6 @@
-# NextStep — Azure deployment (demo)
+# Logopedia — Azure deployment (demo)
 
-Bicep template + step-by-step commands to provision NextStep on Azure and publish `NextStep.Web` to App Service.
+Bicep template + step-by-step commands to provision Logopedia on Azure and publish `Logopedia.Web` to App Service.
 
 ## ⚠️ Demo only
 
@@ -100,7 +100,7 @@ $APP_NAME = az deployment group show `
   -o tsv
 ```
 
-## Step 6 — Publish NextStep.Web
+## Step 6 — Publish Logopedia.Web
 
 Always clean `./publish` first. `dotnet publish` does **not** clear the output directory, so leftover files from previous builds (e.g. an older project name like `DocumentShop.Web.*`) will be packed alongside the new ones — App Service Linux then finds two `*.runtimeconfig.json` files, gives up, and serves the default `hostingstart` placeholder page.
 
@@ -108,14 +108,14 @@ bash / zsh:
 
 ```bash
 rm -rf ./publish ./app.zip
-dotnet publish NextStep.Web/NextStep.Web.csproj -c Release -o ./publish
+dotnet publish Logopedia.Web/Logopedia.Web.csproj -c Release -o ./publish
 ```
 
 PowerShell:
 
 ```powershell
 Remove-Item -Recurse -Force ./publish, ./app.zip -ErrorAction SilentlyContinue
-dotnet publish NextStep.Web/NextStep.Web.csproj -c Release -o ./publish
+dotnet publish Logopedia.Web/Logopedia.Web.csproj -c Release -o ./publish
 ```
 
 ## Step 7 — Pack the publish output into a ZIP
@@ -132,7 +132,7 @@ PowerShell:
 Compress-Archive -Path publish/* -DestinationPath app.zip -Force
 ```
 
-> Sanity check before deploying — exactly one runtimeconfig should appear, named `NextStep.Web.runtimeconfig.json`:
+> Sanity check before deploying — exactly one runtimeconfig should appear, named `Logopedia.Web.runtimeconfig.json`:
 > ```bash
 > unzip -l app.zip | grep runtimeconfig
 > ```
@@ -163,7 +163,7 @@ PG_FQDN=$(az deployment group show \
   -o tsv)
 
 dotnet ef database update \
-  --project NextStep.Web \
+  --project Logopedia.Web \
   --connection "Host=$PG_FQDN;Database=documentshop;Username=dsadmin;Password=$PG_ADMIN_PASSWORD;SslMode=Require"
 ```
 
@@ -228,9 +228,9 @@ az webapp log tail --resource-group documentshop-demo-rg --name "$APP_NAME"
 Look for either:
 
 - `WARNING: Expected to find only one file with extension '.runtimeconfig.json' but found 2` → leftover files in `./publish` from a previous build. **Fix:** rerun Steps 6–8 after `rm -rf ./publish app.zip`.
-- `Could not find startup file` → the ZIP was packed from the wrong directory. **Fix:** ensure `unzip -l app.zip` shows `NextStep.Web.dll` at the root, not inside a `publish/` subfolder.
+- `Could not find startup file` → the ZIP was packed from the wrong directory. **Fix:** ensure `unzip -l app.zip` shows `Logopedia.Web.dll` at the root, not inside a `publish/` subfolder.
 
-The Bicep template already sets `appCommandLine: 'dotnet NextStep.Web.dll'` as a belt-and-braces guard, so once the deployment package contains a valid `NextStep.Web.dll`, the app starts regardless of how many other DLLs are next to it.
+The Bicep template already sets `appCommandLine: 'dotnet Logopedia.Web.dll'` as a belt-and-braces guard, so once the deployment package contains a valid `Logopedia.Web.dll`, the app starts regardless of how many other DLLs are next to it.
 
 ### Database migrations fail with `connection refused`
 

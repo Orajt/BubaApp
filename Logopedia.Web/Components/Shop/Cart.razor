@@ -1,0 +1,197 @@
+@page "/koszyk"
+@rendermode InteractiveServer
+
+<PageTitle>Twój koszyk — Logopedia</PageTitle>
+
+<section class="ds-cart-hero">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <div class="ds-cart-hero-inner">
+            <div>
+                <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:800; letter-spacing:2px;">
+                    TWOJE ZAKUPY
+                </MudText>
+                <MudText Typo="Typo.h1" Style="color:white; font-weight:800; margin-top:8px; line-height:1;">
+                    Koszyk
+                </MudText>
+                @if (Items.Count > 0)
+                {
+                    <MudText Typo="Typo.body1" Style="color:rgba(255,255,255,0.7); margin-top:12px;">
+                        @Items.Count @PluralPozycje(Items.Count) gotowe do zakupu
+                    </MudText>
+                }
+            </div>
+            <div class="ds-cart-hero-meta">
+                <div class="ds-cart-hero-step is-active">
+                    <span class="num">1</span>
+                    <span class="label">Koszyk</span>
+                </div>
+                <span class="ds-cart-hero-divider"></span>
+                <div class="ds-cart-hero-step">
+                    <span class="num">2</span>
+                    <span class="label">Płatność</span>
+                </div>
+                <span class="ds-cart-hero-divider"></span>
+                <div class="ds-cart-hero-step">
+                    <span class="num">3</span>
+                    <span class="label">Pobranie</span>
+                </div>
+            </div>
+        </div>
+    </MudContainer>
+</section>
+
+<section class="ds-cart-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        @if (Items.Count == 0)
+        {
+            <MudPaper Elevation="0" Class="ds-cart-empty">
+                <div class="ds-cart-empty-icon">
+                    <MudIcon Icon="@Icons.Material.Filled.ShoppingCart"
+                             Style="font-size:72px; color:#8CC800;" />
+                </div>
+                <MudText Typo="Typo.h3" Style="color:#1A2030; font-weight:800; margin-top:24px;">
+                    Twój koszyk jest pusty
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:#555870; margin-top:12px; max-width:520px;">
+                    Wybierz konspekty z naszej oferty i wróć tutaj — sumę policzymy automatycznie.
+                </MudText>
+                <MudButton Href="/oferta"
+                           Variant="Variant.Filled"
+                           Size="Size.Large"
+                           Style="background:#8CC800; color:#1A2030; font-weight:800; margin-top:32px; height:52px; padding:0 32px; letter-spacing:1px;"
+                           StartIcon="@Icons.Material.Filled.MenuBook">
+                    PRZEGLĄDAJ KONSPEKTY
+                </MudButton>
+            </MudPaper>
+        }
+        else
+        {
+            <div class="ds-cart-section-header">
+                <MudText Typo="Typo.h5" Style="color:#1A2030; font-weight:800;">
+                    Wybrane konspekty
+                </MudText>
+                <span class="ds-cart-count-pill">@Items.Count @PluralPozycje(Items.Count)</span>
+            </div>
+
+            <div class="ds-cart-items">
+                @foreach (var item in Items)
+                {
+                    <article class="ds-cart-item">
+                        <div class="ds-cart-item-image" style="background:@item.ImageGradient;">
+                            <MudIcon Icon="@item.Icon" Style="color:rgba(255,255,255,0.95); font-size:3rem;" />
+                        </div>
+                        <div class="ds-cart-item-body">
+                            <span class="ds-cart-item-category">@item.CategoryName</span>
+                            <h3 class="ds-cart-item-title">@item.Name</h3>
+                            <div class="ds-cart-item-meta">
+                                <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Style="font-size:1rem; color:#8CC800;" />
+                                <span>Konspekt PDF · pobranie cyfrowe</span>
+                            </div>
+                        </div>
+                        <div class="ds-cart-item-actions">
+                            <span class="ds-cart-item-price">@item.Price.ToString("0.00") zł</span>
+                            <div class="ds-cart-item-btns">
+                                <MudButton Href="@($"/oferta/{item.ProductId}")"
+                                           Variant="Variant.Outlined"
+                                           Size="Size.Small"
+                                           StartIcon="@Icons.Material.Filled.Visibility"
+                                           Style="color:#1A2030; border-color:#1A2030; font-weight:700;">
+                                    Zobacz konspekt
+                                </MudButton>
+                                <form action="/cart/remove" method="post" class="ds-cart-item-remove">
+                                    <AntiforgeryToken />
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    <input type="hidden" name="returnUrl" value="/koszyk" />
+                                    <button type="submit" class="ds-cart-item-remove-btn" title="Usuń z koszyka">
+                                        <MudIcon Icon="@Icons.Material.Filled.DeleteOutline" Style="font-size:1.1rem;" />
+                                        <span>Usuń</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <MudPaper Elevation="0" Class="ds-cart-summary-bottom">
+                <div class="ds-cart-summary-grid">
+                    <div class="ds-cart-summary-info">
+                        <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:800; letter-spacing:2px;">
+                            PODSUMOWANIE
+                        </MudText>
+                        <MudText Typo="Typo.h4" Style="color:#1A2030; font-weight:800; margin-top:4px;">
+                            Twoje zamówienie
+                        </MudText>
+                        <div class="ds-cart-summary-rows">
+                            <div class="ds-cart-summary-row">
+                                <span>Liczba pozycji</span>
+                                <strong>@Items.Count</strong>
+                            </div>
+                            <div class="ds-cart-summary-row">
+                                <span>Wartość konspektów</span>
+                                <strong>@Total.ToString("0.00") zł</strong>
+                            </div>
+                            <div class="ds-cart-summary-row">
+                                <span class="ds-cart-summary-row-with-icon">
+                                    <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Style="font-size:1rem; color:#8CC800;" />
+                                    Dostawa cyfrowa
+                                </span>
+                                <strong style="color:#8CC800; letter-spacing:1px;">GRATIS</strong>
+                            </div>
+                            <div class="ds-cart-summary-row">
+                                <span class="ds-cart-summary-row-with-icon">
+                                    <MudIcon Icon="@Icons.Material.Filled.Lock" Style="font-size:1rem; color:#8CC800;" />
+                                    Płatność
+                                </span>
+                                <strong>PayU · BLIK · karta</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ds-cart-summary-cta">
+                        <div class="ds-cart-total-card">
+                            <span class="ds-cart-total-label">Do zapłaty</span>
+                            <span class="ds-cart-total-value">@Total.ToString("0.00") zł</span>
+                            <span class="ds-cart-total-meta">Cena zawiera VAT</span>
+                        </div>
+                        <MudButton Href="/checkout"
+                                   Variant="Variant.Filled"
+                                   Size="Size.Large"
+                                   FullWidth="true"
+                                   Style="background:#8CC800; color:#1A2030; font-weight:800; height:56px; font-size:0.95rem; letter-spacing:1.5px;"
+                                   EndIcon="@Icons.Material.Filled.ArrowForward">
+                            PRZEJDŹ DO PŁATNOŚCI
+                        </MudButton>
+                        <div class="ds-cart-summary-secondary">
+                            <MudButton Href="/oferta"
+                                       Variant="Variant.Text"
+                                       StartIcon="@Icons.Material.Filled.ArrowBack"
+                                       Style="color:#1A2030; font-weight:700;">
+                                Kontynuuj zakupy
+                            </MudButton>
+                            <form action="/cart/clear" method="post">
+                                <AntiforgeryToken />
+                                <input type="hidden" name="returnUrl" value="/koszyk" />
+                                <MudButton ButtonType="ButtonType.Submit"
+                                           Variant="Variant.Text"
+                                           StartIcon="@Icons.Material.Filled.DeleteSweep"
+                                           Style="color:#9aa0b4; font-weight:700;">
+                                    Opróżnij koszyk
+                                </MudButton>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </MudPaper>
+        }
+    </MudContainer>
+</section>
+
+@code {
+    private static string PluralPozycje(int count) => count switch
+    {
+        1 => "pozycja",
+        >= 2 and <= 4 => "pozycje",
+        _ => "pozycji"
+    };
+}

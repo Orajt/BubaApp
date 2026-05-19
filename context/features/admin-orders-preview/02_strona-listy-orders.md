@@ -4,12 +4,12 @@
 Utworzyć stronę admina `/admin/orders` z paginowaną tabelą zamówień (wzór analogiczny do `ArticleList`), z filtrami po fragmencie adresu e-mail klienta i po `OrderStatus`. Strona konsumuje wyłącznie `IOrderService.GetPagedAsync` z części 01 — nie zawiera własnych zapytań do EF.
 
 ## Files
-- `NextStep.Shared.UI/Components/Admin/Pages/OrderList.razor` — create — markup listy zamówień (`@page "/admin/orders"`, `@rendermode InteractiveServer`)
-- `NextStep.Shared.UI/Components/Admin/Pages/OrderList.razor.cs` — create — code-behind z DI, ładowaniem danych i obsługą filtrów
-- `NextStep.Shared.UI/Components/Admin/Pages/OrderList.razor.css` — create — scoped style (np. chip statusu, kolumna sumy)
+- `Logopedia.Shared.UI/Components/Admin/Pages/OrderList.razor` — create — markup listy zamówień (`@page "/admin/orders"`, `@rendermode InteractiveServer`)
+- `Logopedia.Shared.UI/Components/Admin/Pages/OrderList.razor.cs` — create — code-behind z DI, ładowaniem danych i obsługą filtrów
+- `Logopedia.Shared.UI/Components/Admin/Pages/OrderList.razor.css` — create — scoped style (np. chip statusu, kolumna sumy)
 
 ## Checklist
-- [ ] Utwórz `OrderList.razor` z dyrektywami: `@page "/admin/orders"`, `@rendermode InteractiveServer`, `@using NextStep.Core.Data.Entities`, na górze `<AdminProviders/>`
+- [ ] Utwórz `OrderList.razor` z dyrektywami: `@page "/admin/orders"`, `@rendermode InteractiveServer`, `@using Logopedia.Core.Data.Entities`, na górze `<AdminProviders/>`
 - [ ] Utwórz nagłówek sekcji: `<div class="d-flex justify-space-between align-center mb-4"><MudText Typo="Typo.h4">Zamówienia</MudText></div>` (bez przycisku "Dodaj" — feature jest read-only)
 - [ ] Dodaj wiersz filtrów `MudGrid` (`Spacing="2"` `Class="mb-4"`): `MudItem xs="12" sm="6" md="4"` zawiera `MudTextField` (`Label="Szukaj po e-mailu"`, `Variant="Variant.Outlined"`, `Immediate="true"`, `DebounceInterval="300"`, `Adornment="Adornment.End"`, `AdornmentIcon="@Icons.Material.Filled.Search"`, `@bind-Value="_emailQuery"`, `@bind-Value:after="OnFilterChangedAsync"`)
 - [ ] Drugi `MudItem xs="12" sm="6" md="4"` zawiera `MudSelect<OrderStatus?>` (`Label="Status"`, `Variant="Variant.Outlined"`, `Clearable="true"`, `@bind-Value="_statusFilter"`, `@bind-Value:after="OnFilterChangedAsync"`) z opcjami: `MudSelectItem Value="@((OrderStatus?)null)">Wszystkie</MudSelectItem>`, `Pending` → "Oczekujące", `Completed` → "Opłacone", `Cancelled` → "Anulowane"
@@ -21,7 +21,7 @@ Utworzyć stronę admina `/admin/orders` z paginowaną tabelą zamówień (wzór
 - [ ] Kolumna PayU OrderId: `MudTd DataLabel="PayU OrderId">@(string.IsNullOrEmpty(context.PayUOrderId) ? "—" : context.PayUOrderId)</MudTd>`
 - [ ] Kolumna akcji: `MudButton Size="Size.Small" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Visibility" OnClick="@(() => Nav.NavigateTo($"/admin/orders/{context.Id}"))">Zobacz</MudButton>`
 - [ ] Dodaj `<PagerContent><MudTablePager /></PagerContent>` na końcu `MudTable`
-- [ ] Utwórz `OrderList.razor.cs` jako `public partial class OrderList : ComponentBase` w namespace `NextStep.Shared.UI.Components.Admin.Pages`
+- [ ] Utwórz `OrderList.razor.cs` jako `public partial class OrderList : ComponentBase` w namespace `Logopedia.Shared.UI.Components.Admin.Pages`
 - [ ] Wstrzyknij `[Inject] private IOrderService OrderService { get; set; } = default!;` i `[Inject] private NavigationManager Nav { get; set; } = default!;`
 - [ ] Zadeklaruj pola: `private MudTable<Order> _table = default!;`, `private string? _emailQuery;`, `private OrderStatus? _statusFilter;`, `private static readonly CultureInfo _polishCulture = CultureInfo.GetCultureInfo("pl-PL");`
 - [ ] Zaimplementuj `LoadOrdersAsync(TableState state, CancellationToken ct)` zwracające `TableData<Order>`: wywołaj `OrderService.GetPagedAsync(state.Page + 1, state.PageSize, _emailQuery, _statusFilter)`, zmapuj na `new TableData<Order> { Items = result.Value ?? [], TotalItems = result.TotalCount }`

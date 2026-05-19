@@ -4,9 +4,9 @@
 Pokryć xUnit testami trzy kluczowe obszary: (1) `PayUSignatureVerifier` — odporność weryfikacji MD5 na manipulacje body i błędne nagłówki, (2) `PayUPaymentService` — mapowanie statusów + zachowanie wobec błędów HTTP/JSON (przez mock `HttpMessageHandler`), (3) rejestrację DI — że flaga `Payments:Provider` faktycznie przełącza zarejestrowaną implementację `IPaymentService`. Testy są ostatnią częścią — wszystkie pliki produkcyjne istnieją.
 
 ## Files
-- `NextStep.Tests/Services/Payments/PayUSignatureVerifierTests.cs` — create — testy weryfikacji podpisu MD5
-- `NextStep.Tests/Services/Payments/PayUPaymentServiceTests.cs` — create — testy mapowania statusów i odpowiedzi PayU (z mock `HttpMessageHandler`)
-- `NextStep.Tests/Services/Payments/AddNextStepPaymentsTests.cs` — create — testy że `Payments:Provider` poprawnie przełącza rejestrowaną implementację
+- `Logopedia.Tests/Services/Payments/PayUSignatureVerifierTests.cs` — create — testy weryfikacji podpisu MD5
+- `Logopedia.Tests/Services/Payments/PayUPaymentServiceTests.cs` — create — testy mapowania statusów i odpowiedzi PayU (z mock `HttpMessageHandler`)
+- `Logopedia.Tests/Services/Payments/AddLogopediaPaymentsTests.cs` — create — testy że `Payments:Provider` poprawnie przełącza rejestrowaną implementację
 
 ## Checklist
 - [ ] `PayUSignatureVerifierTests`:
@@ -25,13 +25,13 @@ Pokryć xUnit testami trzy kluczowe obszary: (1) `PayUSignatureVerifier` — odp
   - [ ] `VerifyNotificationAsync_MapsCompleted` — `"COMPLETED"` → `PaymentNotificationStatus.Completed`
   - [ ] `VerifyNotificationAsync_MapsCanceledAndRejected` — `"CANCELED"`, `"CANCELLED"`, `"REJECTED"` → `Cancelled`
   - [ ] `VerifyNotificationAsync_FailsOnIntermediateStatus` — `"WAITING_FOR_CONFIRMATION"`, `"PENDING"`, `"NEW"` → `Result.Failure(Conflict, ...)`
-- [ ] `AddNextStepPaymentsTests`:
-  - [ ] `Provider_Mock_RegistersMockPaymentService` — zbuduj `ServiceCollection`, dodaj konfigurację `{ "Payments:Provider": "Mock" }`, wywołaj `AddNextStepPayments(config)`, sprawdź że `BuildServiceProvider().GetRequiredService<IPaymentService>()` jest `MockPaymentService`
+- [ ] `AddLogopediaPaymentsTests`:
+  - [ ] `Provider_Mock_RegistersMockPaymentService` — zbuduj `ServiceCollection`, dodaj konfigurację `{ "Payments:Provider": "Mock" }`, wywołaj `AddLogopediaPayments(config)`, sprawdź że `BuildServiceProvider().GetRequiredService<IPaymentService>()` jest `MockPaymentService`
   - [ ] `Provider_PayU_RegistersPayUPaymentService` — analogicznie dla `"PayU"` → `PayUPaymentService`
-  - [ ] `Provider_Unknown_Throws` — `"Provider": "Stripe"` → `InvalidOperationException` przy `BuildServiceProvider().GetRequiredService<IPaymentService>()` lub przy samym `AddNextStepPayments` (zależnie od zaimplementowanego fail-fast w part 04)
+  - [ ] `Provider_Unknown_Throws` — `"Provider": "Stripe"` → `InvalidOperationException` przy `BuildServiceProvider().GetRequiredService<IPaymentService>()` lub przy samym `AddLogopediaPayments` (zależnie od zaimplementowanego fail-fast w part 04)
   - [ ] `Provider_Missing_DefaultsToMock` — brak klucza `Payments:Provider` → fallback do `Mock`
-- [ ] Wszystkie nowe pliki testów w namespace `NextStep.Tests.Services.Payments` (struktura folderów mirroruje testowany projekt, zgodnie z coding standards §Decision table)
-- [ ] Uruchom `dotnet test NextStep.Tests` — wszystkie nowe testy zielone, żaden istniejący test nie regresuje (`MockPaymentServiceTests` musi działać dalej bez zmian)
+- [ ] Wszystkie nowe pliki testów w namespace `Logopedia.Tests.Services.Payments` (struktura folderów mirroruje testowany projekt, zgodnie z coding standards §Decision table)
+- [ ] Uruchom `dotnet test Logopedia.Tests` — wszystkie nowe testy zielone, żaden istniejący test nie regresuje (`MockPaymentServiceTests` musi działać dalej bez zmian)
 
 ## Compliance
-Coding standards §Decision table (`Test xUnit → NextStep.Tests, folder mirroruje strukturę projektu testowanego`) · §Service Layer (testy weryfikują `Result<T>` i typy błędów, nie wyjątki)
+Coding standards §Decision table (`Test xUnit → Logopedia.Tests, folder mirroruje strukturę projektu testowanego`) · §Service Layer (testy weryfikują `Result<T>` i typy błędów, nie wyjątki)

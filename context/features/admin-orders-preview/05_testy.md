@@ -4,11 +4,11 @@
 Pokryć xUnit testami nowe metody `OrderService.GetPagedAsync` i `OrderService.GetByIdWithDetailsAsync` z części 01. Warstwa Blazor nie jest testowana (zgodnie z `CLAUDE.md > Adaptations`).
 
 ## Files
-- `NextStep.Tests/Services/OrderServicePagedTests.cs` — create — testy paginacji, filtrów e-mail i statusu
-- `NextStep.Tests/Services/OrderServiceDetailTests.cs` — create — testy `GetByIdWithDetailsAsync` (load relations, NotFound)
+- `Logopedia.Tests/Services/OrderServicePagedTests.cs` — create — testy paginacji, filtrów e-mail i statusu
+- `Logopedia.Tests/Services/OrderServiceDetailTests.cs` — create — testy `GetByIdWithDetailsAsync` (load relations, NotFound)
 
 ## Checklist
-- [ ] Utwórz `OrderServicePagedTests` z konstruktorem budującym `DbContextOptionsBuilder<ApplicationDbContext>` z `UseInMemoryDatabase($"orders-paged-{Guid.NewGuid()}")` i `TestDbContextFactory` z `NextStep.Tests/Helpers/`
+- [ ] Utwórz `OrderServicePagedTests` z konstruktorem budującym `DbContextOptionsBuilder<ApplicationDbContext>` z `UseInMemoryDatabase($"orders-paged-{Guid.NewGuid()}")` i `TestDbContextFactory` z `Logopedia.Tests/Helpers/`
 - [ ] W każdym teście utwórz `OrderService` z fake'ami: `Mock<ICartService>`, `Mock<IFileDeliveryService>`, `Mock<IEmailService>`, `Mock<ILogger<OrderService>>` (te zależności nie są używane w czytaniu, ale wymagane przez konstruktor)
 - [ ] Test `GetPagedAsync_returns_orders_sorted_by_createdat_desc`: seeduj 3 zamówienia z różnymi `CreatedAt`, wywołaj `GetPagedAsync(1, 10, null, null)`, sprawdź że `Value[0].CreatedAt > Value[1].CreatedAt > Value[2].CreatedAt` i `TotalCount == 3`
 - [ ] Test `GetPagedAsync_filters_by_email_substring_case_insensitive`: seeduj 3 użytkowników (`alice@a.com`, `bob@b.com`, `Alicja@c.com`), 1 zamówienie per użytkownik, wywołaj `GetPagedAsync(1, 10, "ali", null)`, sprawdź że `TotalCount == 2` i wszystkie wyniki mają e-mail zawierający "ali" (case-insensitive)
@@ -21,8 +21,8 @@ Pokryć xUnit testami nowe metody `OrderService.GetPagedAsync` i `OrderService.G
 - [ ] Test `GetByIdWithDetailsAsync_returns_order_with_user_items_products_and_tokens`: seeduj 1 zamówienie z 2 `OrderItem` (każdy z `Product`), do jednej pozycji dołącz `FileAccessToken`, wywołaj `GetByIdWithDetailsAsync(orderId)`, sprawdź że `Value.User != null`, `Value.OrderItems.Count == 2`, każda pozycja ma `Product != null`, dokładnie jedna pozycja ma `FileAccessToken != null`
 - [ ] Test `GetByIdWithDetailsAsync_returns_not_found_for_missing_order`: wywołaj `GetByIdWithDetailsAsync(999)` na pustej bazie, sprawdź `IsFailure == true`, `ErrorType == ErrorType.NotFound`, `ErrorMessage` zawiera id 999
 - [ ] Test `GetByIdWithDetailsAsync_returns_order_without_token_when_none_generated`: seeduj zamówienie bez `FileAccessToken`, wywołaj metodę, sprawdź że `Value.OrderItems[0].FileAccessToken == null`
-- [ ] Uruchom `dotnet test NextStep.Tests --filter "FullyQualifiedName~OrderServicePagedTests"` i `dotnet test NextStep.Tests --filter "FullyQualifiedName~OrderServiceDetailTests"` — oba muszą przejść
+- [ ] Uruchom `dotnet test Logopedia.Tests --filter "FullyQualifiedName~OrderServicePagedTests"` i `dotnet test Logopedia.Tests --filter "FullyQualifiedName~OrderServiceDetailTests"` — oba muszą przejść
 - [ ] Implementacja serwisu (część 01) używa `o.User.Email.ToLower().Contains(q)` — kompatybilne zarówno z InMemory jak i z Npgsql, więc test `case_insensitive` można uruchomić bez dodatkowych przełączników providera
 
 ## Compliance
-Coding standards §Tests · CLAUDE.md §Adaptations for this .NET project (xUnit, `dotnet test NextStep.Tests`)
+Coding standards §Tests · CLAUDE.md §Adaptations for this .NET project (xUnit, `dotnet test Logopedia.Tests`)

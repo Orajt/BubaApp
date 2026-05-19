@@ -9,9 +9,9 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/NextStep.Web/bin/Debug/net10.0/NextStep.Web.dll",
+            "program": "${workspaceFolder}/Logopedia.Web/bin/Debug/net10.0/Logopedia.Web.dll",
             "args": [],
-            "cwd": "${workspaceFolder}/NextStep.Web",
+            "cwd": "${workspaceFolder}/Logopedia.Web",
             "stopAtEntry": false,
             "serverReadyAction": {
                 "pattern": "\\bNow listening on:\\s+(https?://\\S+)",
@@ -27,9 +27,9 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/NextStep.Web/bin/Debug/net10.0/NextStep.Web.dll",
+            "program": "${workspaceFolder}/Logopedia.Web/bin/Debug/net10.0/Logopedia.Web.dll",
             "args": [],
-            "cwd": "${workspaceFolder}/NextStep.Web",
+            "cwd": "${workspaceFolder}/Logopedia.Web",
             "stopAtEntry": false,
             "serverReadyAction": {
                 "pattern": "\\bNow listening on:\\s+(https?://\\S+)",

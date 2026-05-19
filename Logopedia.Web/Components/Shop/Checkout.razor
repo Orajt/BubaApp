@@ -1,0 +1,138 @@
+@page "/checkout"
+@rendermode InteractiveServer
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+<PageTitle>Płatność — Logopedia</PageTitle>
+
+<section class="ds-checkout-hero">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        <div class="ds-checkout-hero-inner">
+            <div>
+                <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:800; letter-spacing:2px;">
+                    KROK 2 — POTWIERDZENIE I OPŁATA
+                </MudText>
+                <MudText Typo="Typo.h1" Style="color:white; font-weight:800; margin-top:8px; line-height:1;">
+                    Płatność
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:rgba(255,255,255,0.7); margin-top:12px;">
+                    Sprawdź podsumowanie i przejdź do bramki płatności.
+                </MudText>
+            </div>
+            <div class="ds-checkout-hero-meta">
+                <div class="ds-checkout-hero-step is-done">
+                    <span class="num">1</span>
+                    <span class="label">Koszyk</span>
+                </div>
+                <span class="ds-checkout-hero-divider"></span>
+                <div class="ds-checkout-hero-step is-active">
+                    <span class="num">2</span>
+                    <span class="label">Płatność</span>
+                </div>
+                <span class="ds-checkout-hero-divider"></span>
+                <div class="ds-checkout-hero-step">
+                    <span class="num">3</span>
+                    <span class="label">Pobranie</span>
+                </div>
+            </div>
+        </div>
+    </MudContainer>
+</section>
+
+<section class="ds-checkout-section">
+    <MudContainer MaxWidth="MaxWidth.Large">
+        @if (Items.Count == 0)
+        {
+            <MudPaper Elevation="0" Class="ds-checkout-empty">
+                <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Style="font-size:64px; color:#8CC800;" />
+                <MudText Typo="Typo.h4" Style="color:#1A2030; font-weight:800; margin-top:16px;">
+                    Koszyk jest pusty
+                </MudText>
+                <MudText Typo="Typo.body1" Style="color:#555870; margin-top:8px;">
+                    Dodaj konspekty z naszej oferty, aby przejść do płatności.
+                </MudText>
+                <MudButton Href="/oferta"
+                           Variant="Variant.Filled"
+                           Size="Size.Large"
+                           Style="background:#8CC800; color:#1A2030; font-weight:800; margin-top:24px; height:52px; padding:0 32px;">
+                    PRZEGLĄDAJ OFERTĘ
+                </MudButton>
+            </MudPaper>
+        }
+        else
+        {
+            <MudCard Elevation="0" Class="ds-checkout-card">
+                <MudCardContent>
+                    <MudText Typo="Typo.overline" Style="color:#8CC800; font-weight:800; letter-spacing:2px;">
+                        PODSUMOWANIE
+                    </MudText>
+                    <MudText Typo="Typo.h4" Style="color:#1A2030; font-weight:800; margin-top:4px;">
+                        Twoje konspekty
+                    </MudText>
+
+                    <ul class="ds-checkout-items">
+                        @foreach (var item in Items)
+                        {
+                            <li class="ds-checkout-item">
+                                <span class="ds-checkout-item-icon" style="background:@item.ImageGradient;">
+                                    <MudIcon Icon="@item.Icon" Style="color:rgba(255,255,255,0.95); font-size:1.6rem;" />
+                                </span>
+                                <span class="ds-checkout-item-body">
+                                    <span class="ds-checkout-item-category">@item.CategoryName</span>
+                                    <span class="ds-checkout-item-name">@item.Name</span>
+                                </span>
+                                <span class="ds-checkout-item-price">@item.Price.ToString("0.00") zł</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <div class="ds-checkout-divider"></div>
+
+                    <div class="ds-checkout-totals">
+                        <div class="ds-checkout-total-row">
+                            <span>Liczba pozycji</span>
+                            <strong>@Items.Count</strong>
+                        </div>
+                        <div class="ds-checkout-total-row">
+                            <span>Dostawa cyfrowa</span>
+                            <strong style="color:#8CC800;">GRATIS</strong>
+                        </div>
+                        <div class="ds-checkout-total-row ds-checkout-total-row--final">
+                            <span>Do zapłaty</span>
+                            <strong>@Total.ToString("0.00") zł</strong>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(ErrorMessage))
+                    {
+                        <MudAlert Severity="Severity.Error" Class="mt-4">@ErrorMessage</MudAlert>
+                    }
+                </MudCardContent>
+                <MudCardActions Class="ds-checkout-actions">
+                    <MudButton OnClick="OnPayClick"
+                               Variant="Variant.Filled"
+                               Size="Size.Large"
+                               FullWidth="true"
+                               Disabled="@IsProcessing"
+                               StartIcon="@(IsProcessing ? null : Icons.Material.Filled.Lock)"
+                               Style="background:#8CC800; color:#1A2030; font-weight:700; height:56px; font-size:0.95rem; letter-spacing:1.5px;">
+                        @if (IsProcessing)
+                        {
+                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Color="Color.Dark" />
+                            <span style="margin-left:12px;">PRZETWARZANIE…</span>
+                        }
+                        else
+                        {
+                            <span>ZAPŁAĆ @Total.ToString("0.00") ZŁ</span>
+                        }
+                    </MudButton>
+                    <MudButton Href="/koszyk"
+                               Variant="Variant.Text"
+                               StartIcon="@Icons.Material.Filled.ArrowBack"
+                               Style="color:#1A2030; font-weight:700; margin-top:8px;">
+                        Wróć do koszyka
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        }
+    </MudContainer>
+</section>

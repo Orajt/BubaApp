@@ -95,7 +95,7 @@ Zabezpieczyć dane (DB + pliki konspektów) backupem offsite na Backblaze B2, us
   - Monitor 2: HTTP(s) → `https://nextstep.pl/oferta` → 5 min interval → alert
   - (opcjonalnie) Monitor 3: HTTP(s) → `https://nextstep.pl/api/payu/notify` z metodą POST + body `{}` — oczekiwany 400/422 (nie crash) — wykrywa, kiedy webhook handler padnie
   - Alerty: email admina + telefon SMS (Free ma limit; w razie potrzeby push do Telegrama via webhook)
-- [ ] **Healthcheck endpoint** (opcjonalnie, jeśli jeszcze nie ma): w `NextStep.Web/Program.cs` dodaj `app.MapGet("/healthz", () => Results.Ok("ok"));` przed `app.Run()`; UptimeRobot Monitor 4 na `/healthz` (szybszy niż renderowanie Home)
+- [ ] **Healthcheck endpoint** (opcjonalnie, jeśli jeszcze nie ma): w `Logopedia.Web/Program.cs` dodaj `app.MapGet("/healthz", () => Results.Ok("ok"));` przed `app.Run()`; UptimeRobot Monitor 4 na `/healthz` (szybszy niż renderowanie Home)
 
 ### Pełny smoke-test produkcyjny
 Każdy punkt **musi** przejść — to ostateczna definicja go-live'u. Notuj wynik w PR description.

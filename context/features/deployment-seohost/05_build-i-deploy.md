@@ -20,7 +20,7 @@ Zbudować artefakty publish lokalnie, wgrać je na VPS przez `rsync`, uruchomić
   set -euo pipefail
   HOST="${SEOHOST_HOST:-deploy@<IP_VPS_LUB_DOMENA>}"
   REMOTE_DIR="/var/documentshop/app"
-  PROJECT="NextStep.Web"
+  PROJECT="Logopedia.Web"
 
   echo "==> dotnet publish $PROJECT (Release, linux-x64)"
   rm -rf out/seohost
@@ -40,14 +40,14 @@ Zbudować artefakty publish lokalnie, wgrać je na VPS przez `rsync`, uruchomić
 - [ ] **Systemd unit `deploy/seohost/documentshop.service`**:
   ```ini
   [Unit]
-  Description=NextStep (DocumentShop) — Blazor Web App on SEOHOST.pl
+  Description=Logopedia (DocumentShop) — Blazor Web App on SEOHOST.pl
   After=network.target postgresql.service
   Requires=postgresql.service
 
   [Service]
   Type=notify
   WorkingDirectory=/var/documentshop/app
-  ExecStart=/usr/bin/dotnet /var/documentshop/app/NextStep.Web.dll
+  ExecStart=/usr/bin/dotnet /var/documentshop/app/Logopedia.Web.dll
   Restart=on-failure
   RestartSec=10
   User=deploy
@@ -70,7 +70,7 @@ Zbudować artefakty publish lokalnie, wgrać je na VPS przez `rsync`, uruchomić
   [Install]
   WantedBy=multi-user.target
   ```
-  **Uwaga**: `Type=notify` wymaga `Microsoft.Extensions.Hosting.Systemd` + `builder.Host.UseSystemd()` w `Program.cs`. Jeśli nieobecne → zmień na `Type=simple` lub dodaj pakiet — sprawdź `grep -n UseSystemd NextStep.Web/Program.cs` (jeśli brak, dodaj `builder.Host.UseSystemd()` przed `var app = builder.Build();` i `dotnet add NextStep.Web package Microsoft.Extensions.Hosting.Systemd`)
+  **Uwaga**: `Type=notify` wymaga `Microsoft.Extensions.Hosting.Systemd` + `builder.Host.UseSystemd()` w `Program.cs`. Jeśli nieobecne → zmień na `Type=simple` lub dodaj pakiet — sprawdź `grep -n UseSystemd Logopedia.Web/Program.cs` (jeśli brak, dodaj `builder.Host.UseSystemd()` przed `var app = builder.Build();` i `dotnet add Logopedia.Web package Microsoft.Extensions.Hosting.Systemd`)
 - [ ] **README `deploy/seohost/README.md`** — krótka instrukcja (3 sekcje):
   - **Pierwszy deploy**: skopiuj `documentshop.service` na VPS (`scp deploy/seohost/documentshop.service deploy@<IP>:/tmp/`), `sudo mv /tmp/documentshop.service /etc/systemd/system/`, `sudo systemctl daemon-reload`, `sudo systemctl enable documentshop`, potem lokalnie `./deploy/seohost/deploy-seohost.sh`
   - **Kolejne deploye**: tylko `./deploy/seohost/deploy-seohost.sh`
@@ -98,4 +98,4 @@ Zbudować artefakty publish lokalnie, wgrać je na VPS przez `rsync`, uruchomić
 - [ ] **Test restartu**: `ssh deploy@<IP> "sudo systemctl restart documentshop && sleep 5 && sudo systemctl is-active documentshop"` → `active`. Drugie uruchomienie `deploy-seohost.sh` nie powinno robić nic kontrowersyjnego (nowy publish = nowe pliki + restart)
 
 ## Compliance
-Coding standards §`Program.cs` Web — wzorzec docelowy (composition root przez `AddNextStep*`, niezmieniony) · CLAUDE.md §Deployment (`dotnet publish` + systemd + Nginx) · CLAUDE.md §Licensing constraint (rsync — GPL ale używamy jako narzędzie, nie linkujemy; systemd — LGPL — OK dla unitu)
+Coding standards §`Program.cs` Web — wzorzec docelowy (composition root przez `AddLogopedia*`, niezmieniony) · CLAUDE.md §Deployment (`dotnet publish` + systemd + Nginx) · CLAUDE.md §Licensing constraint (rsync — GPL ale używamy jako narzędzie, nie linkujemy; systemd — LGPL — OK dla unitu)

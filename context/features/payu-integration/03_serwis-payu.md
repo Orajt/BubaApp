@@ -4,11 +4,11 @@
 Zaimplementować `PayUPaymentService` realizujący kontrakt `IPaymentService` (`InitiateAsync` + `VerifyNotificationAsync`) przeciwko PayU REST API v2.1: OAuth client_credentials → `POST /api/v2_1/orders` → wyciągnięcie `redirectUri` z odpowiedzi (302 Location lub JSON, w zależności od `Accept`). Kontrakt `IPaymentService` jest stabilny od part 03 `MockPaymentService` i NIE zmieniamy go — wszystkie zmiany są wewnątrz nowej implementacji.
 
 ## Files
-- `NextStep.Infrastructure/Services/Payments/PayUPaymentService.cs` — create — implementacja `IPaymentService` używająca `HttpClient` (typed client)
-- `NextStep.Infrastructure/Services/Payments/PayUDtos.cs` — create — DTO-y dla zapytań i odpowiedzi PayU (TokenResponse, OrderRequest, OrderResponse, Buyer, OrderProduct, OrderNotifyDto)
+- `Logopedia.Infrastructure/Services/Payments/PayUPaymentService.cs` — create — implementacja `IPaymentService` używająca `HttpClient` (typed client)
+- `Logopedia.Infrastructure/Services/Payments/PayUDtos.cs` — create — DTO-y dla zapytań i odpowiedzi PayU (TokenResponse, OrderRequest, OrderResponse, Buyer, OrderProduct, OrderNotifyDto)
 
 ## Checklist
-- [ ] Utwórz `PayUDtos.cs` z rekordami w namespace `NextStep.Infrastructure.Services.Payments`:
+- [ ] Utwórz `PayUDtos.cs` z rekordami w namespace `Logopedia.Infrastructure.Services.Payments`:
   - `record PayUTokenResponse(string access_token, string token_type, int expires_in, string grant_type)`
   - `record PayUOrderRequest(string notifyUrl, string continueUrl, string customerIp, string merchantPosId, string description, string currencyCode, int totalAmount, string extOrderId, PayUBuyer buyer, IReadOnlyList<PayUProduct> products)`
   - `record PayUBuyer(string email, string language)` (`language: "pl"`)
@@ -16,7 +16,7 @@ Zaimplementować `PayUPaymentService` realizujący kontrakt `IPaymentService` (`
   - `record PayUOrderResponse(PayUOrderResponseStatus status, string redirectUri, string orderId, string extOrderId)`
   - `record PayUOrderResponseStatus(string statusCode, string? statusDesc)`
   - `record PayUNotifyEnvelope(PayUOrderNotifyDto order)` z `record PayUOrderNotifyDto(string orderId, string extOrderId, string status)`
-- [ ] Utwórz `PayUPaymentService : IPaymentService` w `NextStep.Infrastructure.Services.Payments`:
+- [ ] Utwórz `PayUPaymentService : IPaymentService` w `Logopedia.Infrastructure.Services.Payments`:
   - Konstruktor: `HttpClient httpClient`, `IOptions<PayUOptions> options`, `IHttpContextAccessor httpContextAccessor` (do pobrania `customerIp`), `ILogger<PayUPaymentService> logger`
   - `BaseAddress` ustawiany przy rejestracji DI (part 04), nie w konstruktorze
 - [ ] `InitiateAsync(PaymentRequest request)`:
@@ -36,4 +36,4 @@ Zaimplementować `PayUPaymentService` realizujący kontrakt `IPaymentService` (`
 - [ ] Brak nowych zależności NuGet — używamy `System.Net.Http.Json` (BCL) do `ReadFromJsonAsync` / `PostAsJsonAsync`
 
 ## Compliance
-Coding standards §External dependencies behind interfaces (PayU API ukryte za `IPaymentService`) · §Service Layer (zwraca `Result<T>`, nie rzuca wyjątków) · §Decision table (integracyjny adapter HTTP → `NextStep.Infrastructure/Services/Payments/`) · §Namespace mapping
+Coding standards §External dependencies behind interfaces (PayU API ukryte za `IPaymentService`) · §Service Layer (zwraca `Result<T>`, nie rzuca wyjątków) · §Decision table (integracyjny adapter HTTP → `Logopedia.Infrastructure/Services/Payments/`) · §Namespace mapping

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-**NextStep** — e-commerce + content platform for football coaches and enthusiasts. The offer covers: training scenario packs (konspekty), motor tests, sports equipment, coaching services, and books/e-books. Customers browse the offer, register, purchase digital products, and receive a time-limited download link via email after payment confirmation from PayU.
+**Logopedia** — e-commerce + content platform for football coaches and enthusiasts. The offer covers: training scenario packs (konspekty), motor tests, sports equipment, coaching services, and books/e-books. Customers browse the offer, register, purchase digital products, and receive a time-limited download link via email after payment confirmation from PayU.
 
 ## Coding standards
 
@@ -61,7 +61,7 @@ The workflow uses `context/current-feature.md` to track state. Steps in order:
 | `/feature load <spec>` | Load feature goals from `context/features/<name>.md` or inline description → sets Status to "Not Started" |
 | `/feature start` | Set Status to "In Progress", create & checkout feature branch, implement goals one by one |
 | `/feature next-step` | Like `start`, but stays on the current feature branch — for the next step of a multi-step feature |
-| `/feature test` | Write xUnit tests for new/modified services and domain logic; run `dotnet test NextStep.Tests` |
+| `/feature test` | Write xUnit tests for new/modified services and domain logic; run `dotnet test Logopedia.Tests` |
 | `/feature review` | Check goals met, code quality, scope creep, test coverage — verdict: ready or needs changes |
 | `/feature explain` | List all changed files with 1-2 sentence explanation each |
 | `/feature complete-step` | Like `complete`, but only commits on the current branch — no merge to main, no reset. Use to checkpoint one step of a multi-step feature |
@@ -71,7 +71,7 @@ For complex features split across several steps, use `start` once at the very be
 
 **Adaptations for this .NET project** (overrides anything in the skill file):
 - Tests use **xUnit**, not Vitest
-- Run tests with `dotnet test NextStep.Tests`, not `npm test`
+- Run tests with `dotnet test Logopedia.Tests`, not `npm test`
 - Test `Services/` and domain logic — do not test Blazor components directly
 - Feature branches pushed to GitHub remote (`origin`)
 
@@ -99,10 +99,10 @@ The solution is split into 4 projects so the platform (Core/Infrastructure/Share
 
 | Project | Role | Contents |
 |---------|------|----------|
-| **NextStep.Core** | Domain | `Data/` (`ApplicationDbContext`, `ApplicationUser`, EF migrations), `Data/Entities/` (15 entities), `Common/` (Result, PagedResult, CartItem, IconCodeHelper, comments DTOs), `Models/` (admin form models). No external services. |
-| **NextStep.Infrastructure** | Services + integrations | `Services/` (Article/Product/Category/Cart/Order/Slug/Html sanitization), `Services/Email/` (MailKit + templates + asset provider), `Services/Payments/` (Mock/PayU), `Controllers/` (Cart/Download/Image/Payment), `Infrastructure/RateLimiting/` + `Infrastructure/Hangfire/`, `Extensions/ServiceCollectionExtensions.cs` (`AddNextStep*` registration helpers). References Core only. |
-| **NextStep.Shared.UI** | Reusable Blazor (RCL) | `Components/Layout/` (MainLayout/SiteHeader/SiteFooter/NavMenu/ReconnectModal), `Components/Account/` (full ASP.NET Identity UI + helpers), `Components/Admin/` (CRUD + Dialogs + RichTextEditor + ImageUpload), `Components/Shared/` (ArticleComments/ArticleCommentItem/ArticleItem/FeaturedPlans), `wwwroot/app.css` + `wwwroot/js/`, `Extensions/AddNextStepIdentityEmail()`. References Core + Infrastructure. |
-| **NextStep.Web** | Brand-specific consumer | `Components/Pages/` (brand pages — Home/Products/ProductDetail/Blog/ArticleDetail/Contact/etc.), `Components/Shop/` (Cart/Checkout/OrderConfirmation/MockEmailDialog), `Data/Seed/DataSeeder.cs` (football-specific seed data), `Program.cs` (composition root + middleware pipeline), `wwwroot/` (brand assets — logo PNG, hero images). References all 3 platform libraries. |
+| **Logopedia.Core** | Domain | `Data/` (`ApplicationDbContext`, `ApplicationUser`, EF migrations), `Data/Entities/` (15 entities), `Common/` (Result, PagedResult, CartItem, IconCodeHelper, comments DTOs), `Models/` (admin form models). No external services. |
+| **Logopedia.Infrastructure** | Services + integrations | `Services/` (Article/Product/Category/Cart/Order/Slug/Html sanitization), `Services/Email/` (MailKit + templates + asset provider), `Services/Payments/` (Mock/PayU), `Controllers/` (Cart/Download/Image/Payment), `Infrastructure/RateLimiting/` + `Infrastructure/Hangfire/`, `Extensions/ServiceCollectionExtensions.cs` (`AddLogopedia*` registration helpers). References Core only. |
+| **Logopedia.Shared.UI** | Reusable Blazor (RCL) | `Components/Layout/` (MainLayout/SiteHeader/SiteFooter/NavMenu/ReconnectModal), `Components/Account/` (full ASP.NET Identity UI + helpers), `Components/Admin/` (CRUD + Dialogs + RichTextEditor + ImageUpload), `Components/Shared/` (ArticleComments/ArticleCommentItem/ArticleItem/FeaturedPlans), `wwwroot/app.css` + `wwwroot/js/`, `Extensions/AddLogopediaIdentityEmail()`. References Core + Infrastructure. |
+| **Logopedia.Web** | Brand-specific consumer | `Components/Pages/` (brand pages — Home/Products/ProductDetail/Blog/ArticleDetail/Contact/etc.), `Components/Shop/` (Cart/Checkout/OrderConfirmation/MockEmailDialog), `Data/Seed/DataSeeder.cs` (football-specific seed data), `Program.cs` (composition root + middleware pipeline), `wwwroot/` (brand assets — logo PNG, hero images). References all 3 platform libraries. |
 
 When adding code, place it in the lowest project that satisfies the dependency: domain types in Core, services/integrations in Infrastructure, reusable UI in Shared.UI, brand-specific pages and seed data in Web.
 
@@ -110,28 +110,28 @@ When adding code, place it in the lowest project that satisfies the dependency: 
 
 ```bash
 # Run locally (hot reload)
-dotnet watch --project NextStep.Web
+dotnet watch --project Logopedia.Web
 
 # Build whole solution
-dotnet build NextStep.sln
+dotnet build Logopedia.sln
 
 # Run tests
-dotnet test NextStep.Tests
+dotnet test Logopedia.Tests
 
 # Run single test
-dotnet test NextStep.Tests --filter "FullyQualifiedName~TestClassName.MethodName"
+dotnet test Logopedia.Tests --filter "FullyQualifiedName~TestClassName.MethodName"
 
-# Add EF Core migration (entities live in NextStep.Core, runtime starts in NextStep.Web)
-dotnet ef migrations add <MigrationName> --project NextStep.Core --startup-project NextStep.Web
+# Add EF Core migration (entities live in Logopedia.Core, runtime starts in Logopedia.Web)
+dotnet ef migrations add <MigrationName> --project Logopedia.Core --startup-project Logopedia.Web
 
 # Apply migrations
-dotnet ef database update --project NextStep.Core --startup-project NextStep.Web
+dotnet ef database update --project Logopedia.Core --startup-project Logopedia.Web
 
 # Add NuGet package — pick the project by responsibility:
-#   NextStep.Core           — entity / EF / domain helpers
-#   NextStep.Infrastructure — services, integrations (HTTP, MailKit, PayU, Hangfire, etc.)
-#   NextStep.Shared.UI      — reusable Blazor components, MudBlazor add-ons
-#   NextStep.Web            — brand-only deps (rare; most additions belong in a platform library)
+#   Logopedia.Core           — entity / EF / domain helpers
+#   Logopedia.Infrastructure — services, integrations (HTTP, MailKit, PayU, Hangfire, etc.)
+#   Logopedia.Shared.UI      — reusable Blazor components, MudBlazor add-ons
+#   Logopedia.Web            — brand-only deps (rare; most additions belong in a platform library)
 dotnet add <ProjectName> package <PackageName>
 ```
 
@@ -166,8 +166,8 @@ All routes used in navigation and footer — every route listed here must have a
 ## Project structure
 
 ```
-NextStep.sln
-├── NextStep.Core/                       # Domain — entities, DbContext, Common, Models
+Logopedia.sln
+├── Logopedia.Core/                       # Domain — entities, DbContext, Common, Models
 │   ├── Data/
 │   │   ├── ApplicationDbContext.cs
 │   │   ├── ApplicationUser.cs
@@ -176,7 +176,7 @@ NextStep.sln
 │   ├── Common/                         # Result, PagedResult, CartItem, IconCodeHelper, comments DTOs
 │   └── Models/                         # Admin form models (CreateProduct/Article/Category, FeaturedArticleOption)
 │
-├── NextStep.Infrastructure/             # Services + integrations
+├── Logopedia.Infrastructure/             # Services + integrations
 │   ├── Services/                       # ArticleService, ProductService, CategoryService, OrderService, …
 │   │   ├── Email/                      # IEmailService, SmtpEmailSender, EmailAssetProvider, templates
 │   │   └── Payments/                   # IPaymentService, MockPaymentService (PayU integration belongs here)
@@ -184,30 +184,30 @@ NextStep.sln
 │   ├── Infrastructure/
 │   │   ├── RateLimiting/               # 4 named policies + IRateLimiterGate for SignalR
 │   │   └── Hangfire/                   # HangfireAdminAuthorizationFilter
-│   └── Extensions/                     # AddNextStepCore/Identity/Infrastructure/RateLimiter/Hangfire/Email/Payments
+│   └── Extensions/                     # AddLogopediaCore/Identity/Infrastructure/RateLimiter/Hangfire/Email/Payments
 │
-├── NextStep.Shared.UI/                  # Reusable Blazor (RazorClassLibrary)
+├── Logopedia.Shared.UI/                  # Reusable Blazor (RazorClassLibrary)
 │   ├── Components/
 │   │   ├── Layout/                     # MainLayout, NavMenu, SiteHeader, SiteFooter, ReconnectModal
 │   │   ├── Account/                    # ASP.NET Identity UI (Login/Register/Manage/Passkey/…)
 │   │   ├── Admin/                      # AdminProviders, Dashboard, CRUD pages, Dialogs, RichTextEditor, ImageUpload
 │   │   └── Shared/                     # ArticleComments, ArticleCommentItem, ArticleItem, FeaturedPlans
-│   ├── wwwroot/                        # app.css + js/ — served as `_content/NextStep.Shared.UI/...`
-│   └── Extensions/                     # AddNextStepIdentityEmail()
+│   ├── wwwroot/                        # app.css + js/ — served as `_content/Logopedia.Shared.UI/...`
+│   └── Extensions/                     # AddLogopediaIdentityEmail()
 │
-├── NextStep.Web/                        # Brand-specific consumer (NextStep football coaching)
+├── Logopedia.Web/                        # Brand-specific consumer (Logopedia football coaching)
 │   ├── Components/
 │   │   ├── App.razor, Routes.razor, _Imports.razor
 │   │   ├── Pages/                      # Brand pages — Home, Products, ProductDetail, Blog, ArticleDetail, Contact, TooManyRequests, NotFound, …
 │   │   └── Shop/                       # Cart, Checkout, OrderConfirmation, MockEmailDialog (InteractiveServer)
 │   ├── Data/Seed/DataSeeder.cs         # Football-specific seed data (categories, articles, products)
-│   ├── Program.cs                      # Composition root: builds AddNextStep* + middleware pipeline
+│   ├── Program.cs                      # Composition root: builds AddLogopedia* + middleware pipeline
 │   ├── wwwroot/                        # Brand assets — logo PNG, favicon, hero images
 │   ├── AppData/files/                  # Local dev file storage (articles/products uploads)
 │   ├── appsettings.json                # ConnectionStrings, PayU, Email, FileStorage, RateLimiting
 │   └── Properties/launchSettings.json  # http://localhost:5085 (dev)
 │
-└── NextStep.Tests/                      # xUnit tests for Core + Infrastructure services
+└── Logopedia.Tests/                      # xUnit tests for Core + Infrastructure services
     ├── Services/                       # ArticleService, ArticleCommentService, …
     ├── Controllers/                    # ImageController
     ├── Infrastructure/                 # RateLimiting, asset services
@@ -276,7 +276,7 @@ Secrets go in `appsettings.local.json` (git-ignored) or environment variables �
 - Local dev URL: **`http://localhost:5085`** — always `http://`, never `https://`. The Playwright MCP browser does not trust the ASP.NET dev cert (`ERR_CERT_AUTHORITY_INVALID`).
 - Start the server with:
   ```bash
-  dotnet run --project NextStep.Web --launch-profile http
+  dotnet run --project Logopedia.Web --launch-profile http
   ```
   **NEVER use `dotnet watch`** — it consumes inotify instances and fails with `The configured user limit (128) on the number of inotify instances has been reached` on Linux.
 - Check if the server is already running before starting it:
@@ -321,10 +321,10 @@ Used for Playwright MCP browser testing against the local dev server (`http://lo
 
 ## Deployment (VPS)
 
-- Runtime: `dotnet publish NextStep.Web -c Release -o /var/documentshop/app`
-- Systemd service: `/etc/systemd/system/documentshop.service` (`ExecStart=/usr/bin/dotnet /var/documentshop/app/NextStep.Web.dll`)
+- Runtime: `dotnet publish Logopedia.Web -c Release -o /var/documentshop/app`
+- Systemd service: `/etc/systemd/system/documentshop.service` (`ExecStart=/usr/bin/dotnet /var/documentshop/app/Logopedia.Web.dll`)
 - Nginx config: `/etc/nginx/sites-available/documentshop` — proxy to `http://localhost:5000`
 - SSL: `certbot --nginx -d <domain>`
 - Files stored in `/var/documentshop/files/` — outside web root, accessible only via `DownloadController`
 
-The `/var/documentshop/` paths and `documentshop` service/Nginx names are kept brand-independent (operational naming, not user-facing); only the published DLL changed name to `NextStep.Web.dll` after the platform extraction.
+The `/var/documentshop/` paths and `documentshop` service/Nginx names are kept brand-independent (operational naming, not user-facing); only the published DLL changed name to `Logopedia.Web.dll` after the platform extraction.

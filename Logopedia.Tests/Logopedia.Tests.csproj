@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>Logopedia.Tests</RootNamespace>
+    <AssemblyName>Logopedia.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.8" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.5.1" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Logopedia.Core\Logopedia.Core.csproj" />
+    <ProjectReference Include="..\Logopedia.Infrastructure\Logopedia.Infrastructure.csproj" />
+    <ProjectReference Include="..\Logopedia.Shared.UI\Logopedia.Shared.UI.csproj" />
+    <ProjectReference Include="..\Logopedia.Web\Logopedia.Web.csproj" />
+  </ItemGroup>
+
+</Project>
